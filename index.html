@@ -107,6 +107,28 @@
     .saved-date{color:var(--muted);font-size:12px;margin-top:4px}
     .word-selected{background:var(--accent)!important;color:#141210!important;border-color:var(--accent)!important}
 
+
+    /* v3 product fixes */
+    .chunk-grid,.vision-grid{grid-template-columns:1fr!important}
+    .chunk,.vision{width:100%}
+    .select-grid{grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+    .detail-token,.draggable-word,.drop-slot{font-size:14px;line-height:1.15;padding:8px 10px;overflow:hidden;text-overflow:ellipsis}
+    .ovod-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+    .ovod-nav button{border:1px solid var(--line);background:rgba(255,255,255,.42);border-radius:999px;padding:8px 11px;font-weight:700}
+    .ovod-nav button.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+    .hidden-source{border:1px dashed var(--line-strong);background:rgba(255,255,255,.35);border-radius:18px;padding:14px;margin-bottom:14px}
+    .hidden-source .source-text{display:none;margin-top:12px}
+    .hidden-source.open .source-text{display:block}
+    .drop-slot.filled{background:rgba(255,255,255,.72);color:var(--ink);border-style:solid}
+    .drop-slot.ok{border-color:var(--green);background:rgba(78,123,95,.12)}
+    .drop-slot.bad{border-color:var(--danger);background:rgba(181,68,56,.10)}
+    .drop-slot.soft{border-color:var(--warn);background:rgba(185,133,44,.13)}
+    .last-word-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.42);border-radius:16px;padding:12px;margin-bottom:10px}
+    .last-word-mask{font-size:18px;line-height:1.6}
+    .last-word-mode{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+    .paragraph-card{border:1px solid var(--line);background:rgba(255,255,255,.44);border-radius:18px;padding:16px;margin-bottom:12px}
+    .emoji-line-input{font-size:22px;letter-spacing:.06em}
+
     @media(max-width:920px){.hero,.layout,.workspace-head,.start-grid{grid-template-columns:1fr}.panel{position:static}.toolbar{justify-content:flex-start}}@media(max-width:560px){body::after,.app::before,.app::after{display:none}.app{width:min(100% - 18px,1180px);padding-top:12px}.card,.panel,.workspace-body,.workspace-head{padding:18px}.schedule,.radio-grid,.method-pick{grid-template-columns:1fr}.intent-row{grid-template-columns:1fr}.tip:hover:after{right:auto;left:0}}
   </style>
 </head>
@@ -161,7 +183,7 @@
           <button class="btn ghost" id="backHomeBtn">К старту</button>
           <div style="margin-top:18px;">
             <div class="status-row"><span>Состояние</span><strong id="stateLabel">разбор</strong></div>
-            <div class="status-row"><span>Тип текста</span><strong id="typeLabel">стих</strong></div>
+            <div class="status-row"><span>Тип текста</span><strong id="typeLabel">стихотворение</strong></div>
             <div class="status-row"><span>Техника</span><strong id="methodLabel">куски</strong></div>
             <div class="status-row"><span>Репетиции</span><strong id="sessionCount">0</strong></div>
             <div class="status-row"><span>Уровень</span><strong id="levelLabel">разведка</strong></div>
@@ -183,7 +205,7 @@
             </div>
             <div class="toolbar">
               <button class="btn primary small" id="practiceBtn">Потренироваться</button>
-              <button class="btn ghost small" id="finalBtn" disabled>Финальная проверка</button>
+              <button class="btn ghost small" id="finalBtn" disabled title="Делай в самом финале, если готов проверить свои силы без опоры.">Финальная проверка</button>
             </div>
           </div>
           <div class="workspace-body" id="workspaceBody"></div>
@@ -236,7 +258,7 @@
       {type:"prose", title:"Учебный монолог", text:"Я пришёл сюда не спорить. Я пришёл понять, почему ты молчишь. Если в этом доме ещё есть правда, скажи её сейчас. Я устал угадывать по твоим паузам. Мне нужен не ответ красивый, а настоящий."}
     ];
 
-    const emojiSet = ["❄️","🌱","🌿","🔥","💧","🌙","☀️","⚡","🏠","🪟","🚪","❤️","⚖️","🧠","🎭","🕯️","🌪️","🪨","🪽","🔔","🌊","🫧","🗝️","👁️"];
+    const emojiSet = ["😀","😃","😄","😁","😆","😅","🤣","😂","🙂","🙃","🫠","😉","😊","😇","🥰","😍","🤩","🤫","🤔","🤐","😐","😶","🫥","😌","😔","😴","🥵","🥶","🤯","😕","😟","😢","😭","😱","😤","😡","🤬","💀","👻","🤖","💋","💯","💢","💥","💫","💦","💨","💤","👋","✋","👌","✌️","👉","👆","👇","☝️","👍","👎","✊","👏","🙌","🫶","🙏","✍️","💪","🧠","🫀","👀","👁️","👄","👶","🧒","👦","👧","🧑","👨","👩","🧓","👴","👵","🙅","🙆","💁","🙋","🙇","🤦","🤷","🤴","👸","💃","🕺","🛌","💌","💘","💝","💖","💔","❤️‍🔥","❤️","🩷","🧡","💛","💚","💙","💜","🖤","🐶","🐺","🦊","🐱","🦁","🐯","🐴","🦄","🐮","🐷","🐭","🐰","🐻","🐼","🐦","🕊️","🦅","🦉","🐸","🐍","🐉","🐳","🐟","🐙","🦋","🐝","🕷️","💐","🌸","🌹","🥀","🌺","🌻","🌱","🌲","🌳","🌿","🍀","🍁","🍂","🍃","🍄","🍎","🍋","🍞","🧀","🍖","🍳","🍲","🍵","☕","🍽️","🎃","🎄","✨","🎈","🎉","🎁","🏆","🎯","🔮","🪄","🎲","🧩","🎭","🎨","🎤","🎧","🚶","🏃","🧍","🧎","🧘","🌍","🗺️","🧭","🏔️","🏖️","🏛️","🧱","🪨","🏠","🏢","🏫","🏰","🌃","🌅","🌇","🌉","🚂","🚌","🚗","🚲","✈️","🚀","🧳","⌛","⏰","🌑","🌕","🌙","☀️","⭐","🌌","☁️","🌧️","🌨️","🌩️","🌪️","🌫️","🌈","⚡","❄️","🔥","💧","🌊","👓","👑","🔔","🎵","📱","💻","🎥","📷","🔍","🕯️","💡","📖","📚","📜","📰","🔖","💰","✉️","📦","✏️","📝","📌","📍","✂️","🔒","🔓","🔑","🗝️","🔨","⚖️","🔗","🧲","🪜","🔬","🚪","🪞","🪟","🛏️","🪑","🧼","🫧","⚰️","🪬","🗿","🗣️","👤","👥","🫂","👣","⚠️","⛔","🚫","⬆️","➡️","⬇️","⬅️","🔄","▶️","⏸️","⏹️","☯️","☮️","♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓","✖️","➕","➖","♾️","❓","❗","✅","❌","🔴","🟠","🟡","🟢","🔵","🟣","⚫","⚪","💬","🗯️","💭"];
     const semanticEmoji = {
       злится:["😬","😡","👹","💢","🌪️"],
       злиться:["😬","😡","👹","💢","🌪️"],
@@ -250,8 +272,21 @@
       гром:["⚡","🌩️","🥁","💥"],
       правда:["⚖️","🕯️","🗝️","👁️"],
       молчишь:["🤐","🫥","🌫️","…"],
-      любит:["❤️","🫀","🔥","🌹"],
-      люблю:["❤️","🫀","🔥","🌹"]
+      любит:["❤️","🫀","🔥","🌹","😍"],
+      люблю:["❤️","🫀","🔥","🌹","😍"],
+      радость:["😀","😊","✨","🎉"],
+      страх:["😱","😨","🌫️","⚠️"],
+      грусть:["😢","😭","🌧️","🥀"],
+      злость:["😡","🤬","💢","🔥"],
+      думать:["🤔","🧠","💭","🔍"],
+      мысль:["🧠","💭","👁️","🕯️"],
+      идти:["🚶","➡️","🛤️","👣"],
+      бежать:["🏃","💨","⚡","➡️"],
+      дом:["🏠","🚪","🪟","🛏️"],
+      путь:["🚶","🧭","🗺️","➡️"],
+      время:["⏰","⌛","🌙","☀️"],
+      письмо:["✉️","📝","💬","📜"],
+      книга:["📖","📚","🔖","🕯️"]
     };
     function getEmojiOptions(word){
       const key=hardClean(word);
@@ -261,6 +296,10 @@
       if(key.includes("весн")) return semanticEmoji.весна;
       if(key.includes("правд")) return semanticEmoji.правда;
       if(key.includes("молч")) return semanticEmoji.молчишь;
+      if(key.includes("дум")||key.includes("мысл")) return semanticEmoji.мысль;
+      if(key.includes("дом")||key.includes("квартир")) return semanticEmoji.дом;
+      if(key.includes("ид")||key.includes("путь")) return semanticEmoji.путь;
+      if(key.includes("врем")||key.includes("пор")) return semanticEmoji.время;
       return emojiSet;
     }
     const emojiMap = {зима:"❄️",зиму:"❄️",весна:"🌱",весну:"🌱",окно:"🪟",двор:"🏠",двора:"🏠",небо:"🌌",небе:"🌌",люблю:"❤️",гром:"⚡",правда:"⚖️",молчишь:"🤐",дом:"🏠"};
@@ -296,11 +335,66 @@
     function getType(){return document.querySelector("input[name='textType']:checked").value}
     function setType(v){document.querySelector(`input[name='textType'][value='${v}']`).checked=true}
 
+
+    function normalizeInputText(text, type){
+      let t = String(text || "").replace(/\r/g, "").trim();
+      if(!t) return "";
+      if(type === "poem"){
+        let raw = t.split("\n").map(l => l.trim()).filter((l, idx, arr) => l || arr[idx-1]);
+        let nonEmpty = raw.filter(Boolean);
+        let hasBlank = /\n\s*\n/.test(t);
+        if(hasBlank) return raw.join("\n").replace(/\n{3,}/g, "\n\n");
+        let result = [];
+        nonEmpty.forEach((line, i) => {
+          result.push(line);
+          if((i + 1) % 4 === 0 && i !== nonEmpty.length - 1) result.push("");
+        });
+        return result.join("\n");
+      }
+      if(type === "prose"){
+        if(/\n\s*\n/.test(t)) return t.replace(/\n{3,}/g, "\n\n");
+        let ls = t.split("\n").map(l => l.trim()).filter(Boolean);
+        if(ls.length > 1) return ls.join("\n\n");
+        let s = sentences(t);
+        if(s.length <= 1) return t;
+        let out = [];
+        for(let i=0;i<s.length;i+=3) out.push(s.slice(i,i+3).join(" "));
+        return out.join("\n\n");
+      }
+      return t;
+    }
+
+    function normalizeSourceTextarea(silent=false){
+      const type = getType();
+      const before = els.sourceText.value;
+      const normalized = normalizeInputText(before, type);
+      if(normalized && normalized !== before){
+        els.sourceText.value = normalized;
+        if(!silent) toast("Проверь: стихотворение — по строфам, проза — по абзацам. Так легче учить.");
+      }
+    }
+
+    function completeMethod(methodId){
+      state.completedMethods = state.completedMethods || {};
+      const key = methodId + ":" + (state.type || "text");
+      if(!state.completedMethods[key]){
+        state.completedMethods[key] = true;
+        state.sessions++;
+        toast("Инструмент засчитан");
+      }
+      meta();
+    }
+
+    function availableMethods(){
+      return state.type === "prose" ? methods.filter(m => m.id !== "lanier") : methods;
+    }
+
     // =============================
     // START SCREEN AND SAVED TEXTS
     // =============================
     function renderStartMethods(){
-      els.startMethodPick.innerHTML = methods.map(m => `
+      const list = availableMethods();
+      els.startMethodPick.innerHTML = list.map(m => `
         <label class="choice"><input type="radio" name="startMethod" value="${m.id}" ${state.method===m.id ? "checked" : ""}><span><strong>${m.name}</strong><br><span class="tiny-note">${m.group}</span></span></label>
       `).join("");
     }
@@ -343,6 +437,7 @@
     }
 
     function goTrainer(){
+      normalizeSourceTextarea(true);
       const text = els.sourceText.value.trim();
       if(!text){toast("Сначала вставь текст");return}
       state.text=text;
@@ -351,7 +446,6 @@
       state.method=picked ? picked.value : "chunks";
       state.mode="setup";
       state.scores={};
-      state.sessions++;
       els.startScreen.classList.remove("active");
       els.trainerScreen.classList.add("active");
       renderMethods();
@@ -380,7 +474,9 @@
     // TRAINER NAVIGATION AND META
     // =============================
     function renderMethods(){
-      els.methodList.innerHTML = methods.map(m=>`
+      const list = availableMethods();
+      if(!list.some(m=>m.id===state.method)) state.method = "chunks";
+      els.methodList.innerHTML = list.map(m=>`
         <button class="method-tab ${state.method===m.id ? "active" : ""}" data-method="${m.id}">
           <span>${m.name}</span><span>${m.group}</span>
         </button>
@@ -616,7 +712,7 @@
       });
       const score=inputs.length?Math.round((ok+soft*.5)/inputs.length*100):100;
       $("pieceResult"+i).innerHTML=`<div class="piece-result"><strong>Итог блока: ${score}%</strong><br>Верно: ${ok}. Мягких ошибок формы: ${soft}. ${missed.length ? "Проверь: "+missed.slice(0,4).join("; ")+"." : "Блок звучит уверенно."}</div>`;
-      state.sessions++; recordScore(`piece-${state.method}-${i}`,score);
+      recordScore(`piece-${state.method}-${i}`,score); if(score>=70) completeMethod(state.method);
     }
 
     function isSoftForm(val,ans){
@@ -681,7 +777,7 @@
         const score=similarity(item,ans);
         const missed=words(item).map(softClean).filter(w=>w&&!words(ans).map(softClean).includes(w)).slice(0,5);
         $("ovodResult").innerHTML=`<div class="piece-result"><strong>Смысловое попадание: ${score}%</strong><br>Вы уловили ${score>65 ? "основной ход" : "часть хода"}. Ещё стоит вернуть: ${missed.join(", ") || "ключевые детали на месте"}.</div>`;
-        state.sessions++; recordScore(`ovod-${state.ovodUnit}`,score);
+        recordScore(`ovod-${state.ovodUnit}`,score); if(score>=70) completeMethod("ovod");
       };
       const retry=$("ovodRetry"); if(retry) retry.onclick=()=>{$("ovodRecall").value="";$("ovodResult").innerHTML=""};
     }
@@ -719,7 +815,7 @@
       const u=state.type==="poem" ? stanzas(state.text) : units();
       els.workspaceBody.innerHTML=`
         <div class="method-card">
-          <div class="method-title"><h3>Метод видений</h3><span class="badge">кадры пользователя</span></div>
+          <div class="method-title"><h3>Метод видений</h3></div>
           <p class="microcopy">Опиши каждый кадр сам: цвет, свет, место. Здесь нет внешнего ИИ, кадр фиксируется твоим описанием.</p>
           <div class="vision-grid">
             ${u.map((piece,i)=>{const f=state.visionFrames[i]||{};return`
@@ -830,7 +926,7 @@
         const score=similarity(pieces[i],val);
         const missed=words(pieces[i]).map(softClean).filter(w=>w&&!words(val).map(softClean).includes(w)).slice(0,5);
         $("pictoResult"+i).innerHTML=`<div class="piece-result">Верно на ${score}%. ${missed.length ? "Не хватает: "+missed.join(", ") : "Смысл и слова собраны уверенно"}.</div>`;
-        state.sessions++; recordScore(`picto-${i}`,score);
+        recordScore(`picto-${i}`,score); if(score>=70) completeMethod("pictograms");
       });
       document.querySelectorAll("[data-show-picto]").forEach(b=>b.onclick=()=>{
         const i=b.dataset.showPicto;
@@ -909,7 +1005,7 @@
       });
       const score=inputs.length?Math.round((ok+soft*.5)/inputs.length*100):100;
       $("lanierResult"+pi).innerHTML=`<div class="piece-result">Дом ${Number(pi)+1}: ${score}%. Верно: ${ok}. Мягких ошибок: ${soft}. Пустых полей: ${empty}.</div>`;
-      state.sessions++; recordScore(`lanier-${pi}`,score);
+      recordScore(`lanier-${pi}`,score); if(score>=70) completeMethod("lanier");
     }
 
     // =============================
@@ -960,7 +1056,7 @@
         const score=similarity(pieces[i],ans);
         const missed=words(pieces[i]).map(softClean).filter(w=>w&&!words(ans).map(softClean).includes(w)).slice(0,5);
         $("recallResult"+i).innerHTML=`<div class="piece-result">Верно на ${score}%. ${missed.length ? "Не хватает: "+missed.join(", ") : "Ключевые слова на месте"}.</div>`;
-        state.sessions++; recordScore(`recall-${i}`,score);
+        recordScore(`recall-${i}`,score); if(score>=70) completeMethod("recall");
       });
     }
     function checkPoemLine(i){
@@ -988,7 +1084,7 @@
         msg=`Пока не совпало. Оригинал: «${inp.dataset.raw}».`;
       }
       $("poemResult"+i).innerHTML=`<div class="piece-result">${msg}</div>`;
-      state.sessions++; recordScore(`poem-line-${i}`,val===ans?100:(isSoftForm(val,ans)?50:0));
+      recordScore(`poem-line-${i}`,val===ans?100:(isSoftForm(val,ans)?50:0)); if(val===ans) completeMethod("recall");
     }
 
     // =============================
@@ -1009,7 +1105,7 @@
     }
     function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
     function beep(){const a=new AudioContext();const o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();a.close()},300)}
-    function startTimer(){clearInterval(state.timer);state.timer=setInterval(()=>{state.timeLeft--;const f=$("timerFace");if(f)f.textContent=fmt(Math.max(0,state.timeLeft));if(state.timeLeft<=0){clearInterval(state.timer);beep();toast("Пора повторить текст");state.sessions++;meta(15)}},1000)}
+    function startTimer(){clearInterval(state.timer);state.timer=setInterval(()=>{state.timeLeft--;const f=$("timerFace");if(f)f.textContent=fmt(Math.max(0,state.timeLeft));if(state.timeLeft<=0){clearInterval(state.timer);beep();toast("Пора повторить текст");completeMethod("spacing");meta(15)}},1000)}
 
     function renderFade(){state.mode="practice";renderClozePractice("Исчезающий текст",units(),false)}
 
@@ -1041,6 +1137,436 @@
       return {ok:true,message:""};
     }
 
+
+    // =============================
+    // V3 OVERRIDES: product logic
+    // =============================
+
+    function getHint(id){
+      return {
+        chunks:"Сначала задай действие каждому куску. Потом учи текст через пропуски внутри этого действия.",
+        ovod:"Иди по шагам: суть, детали, хаос, пересказ. Всё, что ты выберешь или напишешь, сохраняется.",
+        visions:"Ты сам фиксируешь ассоциацию-кадр: цвет, свет, место. Потом по кадрам восстанавливай текст.",
+        pictograms: state.type==="prose" ? "Для прозы подбирай строку эмодзи к каждому абзацу, а не к каждому слову." : "Ты сам задаёшь символы словам. Повторяющиеся слова получают уже выбранный знак.",
+        lanier:"Каждый дом можно проверять отдельно: буква слева, слово справа, ошибка видна на месте.",
+        recall:"Для стихотворения есть режим последних слов: открыл, посмотрел, закрыл и восстановил строку.",
+        spacing:"Ставь таймер на абзац или на весь текст. После таймера восстанавливай текст вручную.",
+        fade:"Слова исчезают, но пунктуация остаётся. Пропуски проверяются поэтапно."
+      }[id];
+    }
+
+    function getOvodData(){
+      state.ovodData = state.ovodData || {core:{}, details:{}, chaos:{}, recall:{}};
+      return state.ovodData;
+    }
+
+    function renderOvod(){
+      const u=units(); 
+      if(state.ovodUnit >= u.length) state.ovodUnit = 0;
+      const item=u[state.ovodUnit]||u[0]; 
+      const step=state.ovodStep;
+      const stepNames=["Суть","Детали","Хаос","Пересказ"];
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>ОВОД</h3><span class="badge">${state.type==="poem" ? "строка/строфа" : "кусок"} ${state.ovodUnit+1} из ${u.length}</span></div>
+          <div class="ovod-nav">${u.map((_,i)=>`<button class="${i===state.ovodUnit?"active":""}" data-ovod-unit="${i}">Кусок ${i+1}</button>`).join("")}</div>
+          <div class="ovod-stepper">${stepNames.map((s,i)=>`<span class="step-pill ${i===step?"active":""}">${i+1}. ${s}</span>`).join("")}</div>
+          ${step===2 ? `
+            <div class="hidden-source" id="ovodHiddenSource">
+              <strong>Исходный блок скрыт</strong>
+              <p class="tiny-note">Внизу в хаосе лежат слова. Расставь их на правильные места, чтобы они собрались в смысловой кусок текста.</p>
+              <button class="btn small ghost" id="toggleOvodSource">Открыть / закрыть исходный текст</button>
+              <div class="source-text"><p>${displayText(item)}</p></div>
+            </div>` : `
+            <div class="stage-card"><div class="chunk-label">Исходный блок</div><p>${displayText(item)}</p></div>`}
+          ${ovodContent(item)}
+          <div class="button-row">
+            <button class="btn ghost" id="ovodPrev">Назад</button>
+            ${step < 3 ? `<button class="btn primary" id="ovodNext">Дальше</button>` : ``}
+            <button class="btn ${step===3 ? "primary" : "ghost"}" id="ovodNextUnit">Следующий блок</button>
+          </div>
+        </div>`;
+      bindOvod(item,u);
+    }
+
+    function ovodContent(item){
+      const data=getOvodData();
+      const unit=state.ovodUnit;
+      if(state.ovodStep===0) return `<label class="mini-label">Суть в 2 словах</label><input id="ovodCore" value="${esc(data.core[unit]||"")}" placeholder="например: зима сопротивляется">`;
+      if(state.ovodStep===1){
+        const ws=words(item); const per=18; const pages=Math.max(1,Math.ceil(ws.length/per)); const page=Math.min(state.detailsPage,pages-1); const visible=ws.slice(page*per,page*per+per);
+        const selected = data.details[unit] || {};
+        return `<p class="microcopy">Выдели важные детали. Страница ${page+1} из ${pages}.</p>
+          <div class="detail-pager">
+            <button class="btn small ghost" id="detailPrev" ${page===0?"disabled":""}>Назад</button>
+            <span>${page+1} из ${pages}</span>
+            ${page < pages-1 ? `<button class="btn small ghost" id="detailNext">Дальше</button>` : ``}
+          </div>
+          <div class="select-grid">${visible.map((w,idx)=>{const absolute=page*per+idx; return `<button class="detail-token ${selected[absolute]?"active":""}" data-detail-index="${absolute}">${esc(w)}</button>`}).join("")}</div>`;
+      }
+      if(state.ovodStep===2){
+        const ws=words(item);
+        const chaos = data.chaos[unit] || {slots:Array(ws.length).fill(null)};
+        data.chaos[unit]=chaos;
+        const used = new Set(chaos.slots.filter(Boolean).map(x=>x.index));
+        const bank = ws.map((w,i)=>({w,i})).filter(x=>!used.has(x.i));
+        return `<div class="drop-zone">${ws.map((_,i)=>{
+          const placed=chaos.slots[i];
+          return `<button class="drop-slot ${placed?"filled":""}" data-slot="${i}" title="Нажми, чтобы убрать слово">${placed?esc(placed.word):"место "+(i+1)}</button>`
+        }).join("")}</div>
+        <div class="word-bank">${bank.map(x=>`<button class="draggable-word" draggable="true" data-word="${esc(x.w)}" data-index="${x.i}">${esc(x.w)}</button>`).join("")}</div>
+        <div class="button-row">
+          <button class="btn small primary" id="checkChaos">Проверить порядок</button>
+          <button class="btn small ghost" id="resetChaos">Вернуть все слова в хранилище</button>
+        </div>
+        <div id="chaosResult"></div>`;
+      }
+      return `<label class="mini-label">Перескажи блок</label><textarea id="ovodRecall" placeholder="Перескажи смысл своими словами">${esc(data.recall[unit]||"")}</textarea><button class="btn primary" id="ovodCheck">Получить комментарий</button><button class="btn ghost" id="ovodRetry">Попробовать ещё раз</button><div id="ovodResult"></div>`;
+    }
+
+    function bindOvod(item,u){
+      const data=getOvodData();
+      document.querySelectorAll("[data-ovod-unit]").forEach(btn=>{
+        btn.onclick=()=>{
+          saveOvodCurrent();
+          state.ovodUnit=Number(btn.dataset.ovodUnit);
+          state.ovodStep=0;
+          state.detailsPage=0;
+          renderOvod();
+        };
+      });
+      const core=$("ovodCore");
+      if(core) core.oninput=()=>{data.core[state.ovodUnit]=core.value};
+      const recall=$("ovodRecall");
+      if(recall) recall.oninput=()=>{data.recall[state.ovodUnit]=recall.value};
+
+      $("ovodPrev").onclick=()=>{saveOvodCurrent();state.ovodStep=Math.max(0,state.ovodStep-1);renderOvod()};
+      const next=$("ovodNext");
+      if(next) next.onclick=()=>{saveOvodCurrent();state.ovodStep=Math.min(3,state.ovodStep+1);renderOvod()};
+      $("ovodNextUnit").onclick=()=>{saveOvodCurrent();state.ovodUnit=(state.ovodUnit+1)%u.length;state.ovodStep=0;state.detailsPage=0;renderOvod()};
+
+      const toggle=$("toggleOvodSource");
+      if(toggle) toggle.onclick=()=>{$("ovodHiddenSource").classList.toggle("open")};
+
+      const dp=$("detailPrev"), dn=$("detailNext");
+      if(dp) dp.onclick=()=>{saveOvodCurrent();state.detailsPage=Math.max(0,state.detailsPage-1);renderOvod()};
+      if(dn) dn.onclick=()=>{saveOvodCurrent();state.detailsPage++;renderOvod()};
+      document.querySelectorAll("[data-detail-index]").forEach(b=>{
+        b.onclick=()=>{
+          const idx=b.dataset.detailIndex;
+          data.details[state.ovodUnit]=data.details[state.ovodUnit]||{};
+          data.details[state.ovodUnit][idx]=!data.details[state.ovodUnit][idx];
+          b.classList.toggle("active");
+        };
+      });
+      bindChaos(item);
+
+      const chk=$("ovodCheck");
+      if(chk) chk.onclick=()=>{
+        const ans=$("ovodRecall").value;
+        data.recall[state.ovodUnit]=ans;
+        const score=similarity(item,ans);
+        const missed=words(item).map(softClean).filter(w=>w&&!words(ans).map(softClean).includes(w)).slice(0,5);
+        $("ovodResult").innerHTML=`<div class="piece-result"><strong>Смысловое попадание: ${score}%</strong><br>${score>65 ? "Основной ход есть." : "Пока держится только часть хода."} ${missed.length ? "Верни в пересказ: "+missed.join(", ")+"." : "Ключевые детали на месте."}</div>`;
+        recordScore(`ovod-${state.ovodUnit}`,score); if(score>=70) completeMethod("ovod");
+      };
+      const retry=$("ovodRetry"); 
+      if(retry) retry.onclick=()=>{data.recall[state.ovodUnit]="";$("ovodRecall").value="";$("ovodResult").innerHTML=""};
+    }
+
+    function saveOvodCurrent(){
+      const data=getOvodData();
+      if($("ovodCore")) data.core[state.ovodUnit]=$("ovodCore").value;
+      if($("ovodRecall")) data.recall[state.ovodUnit]=$("ovodRecall").value;
+    }
+
+    function bindChaos(item){
+      const data=getOvodData();
+      const unit=state.ovodUnit;
+      const ws=words(item);
+      data.chaos[unit]=data.chaos[unit]||{slots:Array(ws.length).fill(null)};
+      const chaos=data.chaos[unit];
+      let current=null;
+
+      function place(slotIndex, word, index){
+        const existing=chaos.slots[slotIndex];
+        if(existing){
+          chaos.slots[slotIndex]=null;
+        }
+        const oldSlot=chaos.slots.findIndex(x=>x && x.index===index);
+        if(oldSlot>=0) chaos.slots[oldSlot]=null;
+        chaos.slots[slotIndex]={word,index};
+        renderOvod();
+      }
+
+      document.querySelectorAll(".draggable-word").forEach(w=>{
+        w.ondragstart=()=>current=w;
+        w.onclick=()=>{
+          document.querySelectorAll(".draggable-word").forEach(x=>x.classList.remove("word-selected"));
+          state.selectedChaosWord=w;
+          w.classList.add("word-selected");
+        };
+      });
+
+      document.querySelectorAll(".drop-slot").forEach(s=>{
+        s.ondragover=e=>e.preventDefault();
+        s.ondrop=()=>{
+          if(current) place(Number(s.dataset.slot), current.dataset.word, Number(current.dataset.index));
+        };
+        s.onclick=()=>{
+          const slotIndex=Number(s.dataset.slot);
+          if(state.selectedChaosWord){
+            place(slotIndex, state.selectedChaosWord.dataset.word, Number(state.selectedChaosWord.dataset.index));
+            state.selectedChaosWord=null;
+          } else if(chaos.slots[slotIndex]){
+            chaos.slots[slotIndex]=null;
+            renderOvod();
+          }
+        };
+      });
+
+      const check=$("checkChaos");
+      if(check) check.onclick=()=>{
+        let exact=0, filled=0;
+        document.querySelectorAll(".drop-slot").forEach(s=>{
+          const i=Number(s.dataset.slot);
+          const placed=chaos.slots[i];
+          s.classList.remove("ok","bad","soft");
+          if(placed){
+            filled++;
+            if(placed.index===i){s.classList.add("ok"); exact++;}
+            else{s.classList.add("soft");}
+          } else {
+            s.classList.add("bad");
+          }
+        });
+        const score=ws.length?Math.round(exact/ws.length*100):0;
+        $("chaosResult").innerHTML=`<div class="piece-result"><strong>Порядок собран на ${score}%.</strong><br>${score===100 ? "Да, смысловой кусок собран." : "Почти, проверь порядок. Любое слово можно нажать в слоте, чтобы вернуть его в хранилище и освободить место."}</div>`;
+        recordScore(`ovod-chaos-${unit}`,score); if(score>=70) completeMethod("ovod");
+      };
+      const reset=$("resetChaos");
+      if(reset) reset.onclick=()=>{chaos.slots=Array(ws.length).fill(null);renderOvod()};
+    }
+
+    function renderRecallPoem(){
+      const l=lines(state.text);
+      state.lastWordMode = state.lastWordMode || "learn";
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>Вспомнить без подглядывания</h3><span class="badge">последние слова</span></div>
+          <p class="microcopy">Сначала выучи последние слова строк. Потом закрой всё, кроме последнего слова, и восстанови строку полностью.</p>
+          <div class="last-word-mode">
+            <button class="btn ${state.lastWordMode==="learn"?"primary":"ghost"}" id="lastLearn">Открыть только последние слова</button>
+            <button class="btn ${state.lastWordMode==="restore"?"primary":"ghost"}" id="lastRestore">Восстановить строки по последним словам</button>
+          </div>
+          ${l.map((line,i)=>{const ws=words(line);const last=ws.at(-1)||"";return`
+            <div class="stage-card" id="poemCard${i}">
+              <div class="chunk-label">Строка ${i+1}</div>
+              <div class="last-word-line">
+                <button class="btn small ghost" data-reveal-line="${i}" data-full="${esc(line)}" data-mask="${esc("▢ ".repeat(Math.max(0,ws.length-1))+last)}">${"▢ ".repeat(Math.max(0,ws.length-1))}${esc(last)}</button>
+                <span class="tiny-note">нажми: открыть / закрыть</span>
+              </div>
+              ${state.lastWordMode==="restore" ? `<input data-poem-line="${i}" data-answer="${esc(softClean(line))}" data-raw="${esc(line)}" placeholder="Введи строку полностью"><button class="btn small primary" data-check-poem="${i}">Проверить строку</button><div id="poemResult${i}"></div>` : ``}
+            </div>`}).join("")}
+        </div>`;
+      $("lastLearn").onclick=()=>{state.lastWordMode="learn";renderRecallPoem()};
+      $("lastRestore").onclick=()=>{state.lastWordMode="restore";renderRecallPoem()};
+      document.querySelectorAll("[data-reveal-line]").forEach(b=>b.onclick=()=>{b.textContent = b.textContent===b.dataset.full ? b.dataset.mask : b.dataset.full});
+      document.querySelectorAll("[data-check-poem]").forEach(b=>{b.onclick=()=>checkPoemLine(b.dataset.checkPoem)});
+    }
+
+    function bindRecall(pieces){
+      document.querySelectorAll(".flip-card").forEach(card=>{
+        card.onclick=(e)=>{
+          if(e.target.matches("textarea,input,button")) return;
+          card.classList.toggle("flipped");
+        };
+      });
+      document.querySelectorAll("[data-flip]").forEach(b=>b.onclick=(e)=>{e.stopPropagation();$("flip"+b.dataset.flip).classList.toggle("flipped")});
+      document.querySelectorAll("[data-check-recall]").forEach(b=>b.onclick=(e)=>{
+        e.stopPropagation();
+        const i=b.dataset.checkRecall;
+        const ans=document.querySelector(`[data-recall="${i}"]`).value;
+        const score=similarity(pieces[i],ans);
+        const missed=words(pieces[i]).map(softClean).filter(w=>w&&!words(ans).map(softClean).includes(w)).slice(0,5);
+        $("recallResult"+i).innerHTML=`<div class="piece-result">Верно на ${score}%. ${missed.length ? "Не хватает: "+missed.join(", ") : "Ключевые слова на месте"}.</div>`;
+        recordScore(`recall-${i}`,score); if(score>=70) completeMethod("recall");
+      });
+    }
+
+    function renderSpacing(){
+      const pieces = state.type==="prose" ? units() : units();
+      state.spacingUnit = Math.min(state.spacingUnit||0, Math.max(0,pieces.length-1));
+      state.spacingScope = state.spacingScope || "unit";
+      const currentText = state.spacingScope==="all" ? state.text : (pieces[state.spacingUnit] || state.text);
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>Интервальные повторения</h3><span class="badge">${state.spacingScope==="all"?"весь текст":"блок "+(state.spacingUnit+1)}</span></div>
+          <p class="microcopy">Поставь таймер на отдельный абзац/строфу или на весь текст. Когда время выйдет, восстанови текст вручную.</p>
+          <div class="button-row">
+            <button class="btn ${state.spacingScope==="unit"?"primary":"ghost"}" id="spacingUnitMode">Таймер на блок</button>
+            <button class="btn ${state.spacingScope==="all"?"primary":"ghost"}" id="spacingAllMode">Таймер на весь текст</button>
+          </div>
+          ${state.spacingScope==="unit" ? `<div class="ovod-nav">${pieces.map((_,i)=>`<button class="${i===state.spacingUnit?"active":""}" data-spacing-unit="${i}">Блок ${i+1}</button>`).join("")}</div>` : ``}
+          <div class="hidden-source open" id="spacingSource">
+            <strong>Текст для запоминания</strong>
+            <button class="btn small ghost" id="toggleSpacingSource">Открыть / закрыть текст</button>
+            <div class="source-text"><p>${displayText(currentText)}</p></div>
+          </div>
+          <div class="schedule">${[2,3,5,7].map(m=>`<button class="schedule-item ${state.timeLeft===m*60?"active":""}" data-min="${m}"><strong>${m}</strong><span>минуты</span></button>`).join("")}</div>
+          <div class="timer-face" id="timerFace">${fmt(state.timeLeft)}</div>
+          <div class="button-row"><button class="btn primary" id="timerStart">Запустить</button><button class="btn ghost" id="timerStop">Остановить</button></div>
+          <label class="mini-label">После таймера восстанови текст вручную</label>
+          <textarea id="spacingRecall" placeholder="Напиши здесь то, что запомнил"></textarea>
+          <button class="btn primary" id="spacingCheck">Проверить восстановление</button>
+          <div id="spacingResult"></div>
+        </div>`;
+      $("spacingUnitMode").onclick=()=>{state.spacingScope="unit";renderSpacing()};
+      $("spacingAllMode").onclick=()=>{state.spacingScope="all";renderSpacing()};
+      document.querySelectorAll("[data-spacing-unit]").forEach(b=>b.onclick=()=>{state.spacingUnit=Number(b.dataset.spacingUnit);renderSpacing()});
+      $("toggleSpacingSource").onclick=()=>{$("spacingSource").classList.toggle("open")};
+      document.querySelectorAll("[data-min]").forEach(b=>b.onclick=()=>{state.timeLeft=Number(b.dataset.min)*60;renderSpacing()});
+      $("timerStart").onclick=startTimer;$("timerStop").onclick=()=>clearInterval(state.timer);
+      $("spacingCheck").onclick=()=>{
+        const ans=$("spacingRecall").value;
+        const score=similarity(currentText,ans);
+        $("spacingResult").innerHTML=`<div class="piece-result"><strong>Восстановлено на ${score}%.</strong><br>${score>=70?"Можно увеличивать интервал или брать следующий блок.":"Ещё один круг: прочитай, закрой, восстанови снова."}</div>`;
+        recordScore(`spacing-${state.spacingScope}-${state.spacingUnit}`,score); if(score>=70) completeMethod("spacing");
+      };
+    }
+
+    function renderPictograms(){
+      if(state.type==="prose") return renderPictogramsProse();
+      const source = lines(state.text).join("\n");
+      const ws=[...new Set(words(source).map(w=>hardClean(w)).filter(Boolean))].slice(0,80);
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>Пиктограммы</h3><span class="badge">символы</span></div>
+          <p class="microcopy">Нажми на слово и назначь ему эмодзи. Если слово повторится, символ появится автоматически.</p>
+          <div class="stage-card pictogram-line">${renderPictoText(source)}</div>
+          <div class="grid">${ws.map(w=>`<button class="detail-token" data-word="${w}">${state.pictos[w]||emojiMap[w]||"＋"} ${esc(w)}</button>`).join("")}</div>
+          <div id="pictoEditor"></div>
+          <div class="next-step"><div><strong>Символы выбраны?</strong><span class="tiny-note">Дальше текст будет восстанавливаться по твоим иконкам.</span></div><button class="btn primary" id="pictoPracticeBtn">Тренироваться по символам</button></div>
+        </div>`;
+      document.querySelectorAll("[data-word]").forEach(btn=>{
+        btn.onclick=()=>{
+          const w=btn.dataset.word;
+          $("pictoEditor").innerHTML=`
+            <div class="stage-card">
+              <label class="mini-label">Символ для слова «${esc(w)}»</label>
+              <input id="pictoInput" placeholder="Введи свой эмодзи или знак, либо выбери из предложенных" value="${esc(state.pictos[w]||"")}">
+              <div class="emoji-palette">${getEmojiOptions(w).map(e=>`<button class="emoji-option" data-emoji="${e}">${e}</button>`).join("")}</div>
+              <button class="btn primary" id="savePictoBtn">Сохранить символ</button>
+            </div>`;
+          setTimeout(()=>{$("pictoEditor").scrollIntoView({behavior:"smooth",block:"center"})},50);
+          document.querySelectorAll("[data-emoji]").forEach(e=>e.onclick=()=>{$("pictoInput").value=e.dataset.emoji});
+          $("savePictoBtn").onclick=()=>{state.pictos[w]=$("pictoInput").value||"✦";renderPictograms()};
+        }
+      });
+      $("pictoPracticeBtn").onclick=()=>{const gate=practiceGate();if(!gate.ok){toast(gate.message);return}state.mode="practice";render()};
+    }
+
+    function renderPictogramsProse(){
+      const ps=units();
+      state.prosePictos=state.prosePictos||{};
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>Пиктограммы</h3><span class="badge">абзацы</span></div>
+          <p class="microcopy">Для прозы не дроби текст на слова. Каждый абзац получает свою строку эмодзи, как короткий код смысла.</p>
+          ${ps.map((p,i)=>`
+            <div class="paragraph-card">
+              <div class="chunk-label">Абзац ${i+1}</div>
+              <p>${displayText(p)}</p>
+              <input class="emoji-line-input" data-prose-picto="${i}" value="${esc(state.prosePictos[i]||"")}" placeholder="Например: 🏠 😶 🧠 🕯️">
+            </div>`).join("")}
+          <div class="next-step"><div><strong>Коды готовы?</strong><span class="tiny-note">Теперь восстанови абзацы по строкам эмодзи.</span></div><button class="btn primary" id="pictoPracticeBtn">Тренироваться по эмодзи-строкам</button></div>
+        </div>`;
+      document.querySelectorAll("[data-prose-picto]").forEach(inp=>inp.oninput=()=>{state.prosePictos[inp.dataset.prosePicto]=inp.value});
+      $("pictoPracticeBtn").onclick=()=>{state.mode="practice";render()};
+    }
+
+    function renderPictoPractice(){
+      if(state.type==="prose"){
+        const pieces=units(); state.prosePictos=state.prosePictos||{};
+        els.workspaceBody.innerHTML=`
+          <div class="method-card">
+            <div class="method-title"><h3>Пиктограммы: восстанови прозу</h3><span class="badge">абзацы по эмодзи</span></div>
+            ${pieces.map((piece,i)=>`
+              <div class="stage-card">
+                <div class="chunk-label">Абзац ${i+1}</div>
+                <div class="pictogram-line">${esc(state.prosePictos[i]||"эмодзи-строка не задана")}</div>
+                <textarea data-picto-answer="${i}" placeholder="Восстанови абзац по эмодзи-строке"></textarea>
+                <div class="button-row">
+                  <button class="btn small primary" data-check-picto="${i}">Проверить абзац ${i+1}</button>
+                  <button class="btn small ghost" data-show-picto="${i}">Показать оригинал</button>
+                  <button class="btn small ghost" data-reset-picto="${i}">Сбросить</button>
+                </div>
+                <div id="pictoResult${i}"></div>
+              </div>`).join("")}
+          </div>`;
+      } else {
+        const pieces=units();
+        els.workspaceBody.innerHTML=`
+          <div class="method-card">
+            <div class="method-title"><h3>Пиктограммы: восстанови текст по символам</h3><span class="badge">символы вместо слов</span></div>
+            <p class="microcopy">Смотри на строку символов и восстанови исходный текст. Если слово уже получило символ, он повторяется везде.</p>
+            ${pieces.map((piece,i)=>`
+              <div class="stage-card">
+                <div class="chunk-label">Блок ${i+1}</div>
+                <div class="pictogram-line">${renderPictoText(piece)}</div>
+                <textarea data-picto-answer="${i}" placeholder="Восстанови этот блок по символам"></textarea>
+                <div class="button-row">
+                  <button class="btn small primary" data-check-picto="${i}">Проверить блок ${i+1}</button>
+                  <button class="btn small ghost" data-show-picto="${i}">Показать оригинал</button>
+                  <button class="btn small ghost" data-reset-picto="${i}">Сбросить</button>
+                </div>
+                <div id="pictoResult${i}"></div>
+              </div>`).join("")}
+          </div>`;
+      }
+      const pieces=units();
+      document.querySelectorAll("[data-check-picto]").forEach(b=>b.onclick=()=>{
+        const i=b.dataset.checkPicto;
+        const val=document.querySelector(`[data-picto-answer="${i}"]`).value;
+        const score=similarity(pieces[i],val);
+        const missed=words(pieces[i]).map(softClean).filter(w=>w&&!words(val).map(softClean).includes(w)).slice(0,5);
+        $("pictoResult"+i).innerHTML=`<div class="piece-result">Верно на ${score}%. ${missed.length ? "Не хватает: "+missed.join(", ") : "Смысл и слова собраны уверенно"}.</div>`;
+        recordScore(`picto-${i}`,score); if(score>=70) completeMethod("pictograms");
+      });
+      document.querySelectorAll("[data-show-picto]").forEach(b=>b.onclick=()=>{
+        const i=b.dataset.showPicto;
+        document.querySelector(`[data-picto-answer="${i}"]`).value=pieces[i];
+      });
+      document.querySelectorAll("[data-reset-picto]").forEach(b=>b.onclick=()=>{
+        document.querySelector(`[data-picto-answer="${b.dataset.resetPicto}"]`).value="";
+        $("pictoResult"+b.dataset.resetPicto).innerHTML="";
+      });
+    }
+
+    function renderVisionPractice(){
+      const u=state.type==="poem" ? stanzas(state.text) : units();
+      let order=u.map((_,i)=>i); if(state.randomOrder) order.sort(()=>Math.random()-.5);
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>Квиз по видениям</h3><span class="badge">восстановление по кадрам</span></div>
+          ${order.map(i=>`
+            <div class="stage-card" id="pieceCard${i}">
+              <div class="chunk-label">Кадр ${i+1}</div>
+              <div class="frame-preview">${frameText(state.visionFrames[i]||{})}</div>
+              <div class="button-row"><button class="btn small ghost" data-reveal-vision="${i}">Открыть / закрыть текст</button></div>
+              <div class="source-text" id="visionSource${i}" style="display:none"><p>${displayText(u[i])}</p></div>
+              <div class="cloze-text">${makeCloze(u[i],state.level,i)}</div>
+              <div class="button-row"><button class="btn small primary" data-check-piece="${i}">Проверить кадр</button><button class="btn small ghost" data-show-piece="${i}">Показать слова</button><button class="btn small ghost" data-reset-piece="${i}">Сбросить</button></div>
+              <div id="pieceResult${i}"></div>
+            </div>`).join("")}
+        </div>`;
+      document.querySelectorAll("[data-reveal-vision]").forEach(b=>b.onclick=()=>{const el=$("visionSource"+b.dataset.revealVision); el.style.display=el.style.display==="none"?"block":"none"});
+      document.querySelectorAll("[data-check-piece]").forEach(b=>b.onclick=()=>checkPiece(b.dataset.checkPiece));
+      document.querySelectorAll("[data-show-piece]").forEach(b=>b.onclick=()=>showPieceAnswers(b.dataset.showPiece));
+      document.querySelectorAll("[data-reset-piece]").forEach(b=>b.onclick=()=>resetPiece(b.dataset.resetPiece));
+    }
+
+
     els.startBtn.onclick=goTrainer;
     els.backHomeBtn.onclick=goStart;
     els.saveBtn.onclick=saveCurrent;
@@ -1056,6 +1582,9 @@
       els.sourceText.value=s.text; setType(s.type); state.method="chunks"; renderStartMethods(); toast("Вставлен текст: "+s.title);
     };
     els.resetStartBtn.onclick=()=>{els.sourceText.value="";state.text="";state.sessions=0;state.progress=0;state.scores={};toast("Сброшено")};
+
+    els.sourceText.addEventListener("blur", ()=>normalizeSourceTextarea(false));
+    document.querySelectorAll("input[name='textType']").forEach(r=>r.addEventListener("change", ()=>{normalizeSourceTextarea(false); renderStartMethods();}));
 
     renderStartMethods();
     renderSavedStart();
