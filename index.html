@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Партитура памяти — тренажёр запоминания текста</title>
+  <style>
+    :root{
+      --bg:#f2eee7;
+      --paper:#fdfaf5;
+      --paper-soft:rgba(253,250,245,.72);
+      --ink:#171614;
+      --muted:#686159;
+      --line:rgba(23,22,20,.10);
+      --line-strong:rgba(23,22,20,.22);
+      --accent:#ff7a1a;
+      --accent-deep:#d85f06;
+      --accent-soft:rgba(255,122,26,.13);
+      --gold:#c7a56e;
+      --green:#4e7b5f;
+      --warn:#b9852c;
+      --danger:#b54438;
+      --shadow:0 22px 70px rgba(0,0,0,.09);
+      --shadow-soft:0 12px 34px rgba(0,0,0,.06);
+      --radius-xl:10px;
+      --radius-lg:8px;
+      --speed:220ms;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 72% 16%,rgba(255,122,26,.16),transparent 28rem),radial-gradient(circle at 18% 12%,rgba(255,255,255,.65),transparent 22rem),linear-gradient(115deg,#f5f1ea 0%,#eee8df 58%,#d8d2c8 100%);color:var(--ink);overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.04) 0 1px,transparent 1px 100%),radial-gradient(circle at 35% 80%,rgba(0,0,0,.06),transparent 38rem);background-size:120px 100%,100% 100%;pointer-events:none;mix-blend-mode:multiply;opacity:.45}
+    body::after{content:"TEXT MEMORY";position:fixed;left:18px;bottom:72px;z-index:10;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;letter-spacing:.18em;color:rgba(23,22,20,.68);pointer-events:none}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .app{width:min(1180px,calc(100% - 56px));margin:0 auto;padding:34px 0 56px;position:relative}.app::before{content:"REHEARSAL MODE";position:fixed;left:18px;top:74px;z-index:10;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;letter-spacing:.20em;color:rgba(23,22,20,.68);pointer-events:none}.app::after{content:"";position:fixed;left:18px;top:26px;z-index:10;width:18px;height:18px;border:2px solid rgba(23,22,20,.65);box-shadow:0 32px 0 var(--accent);pointer-events:none}
+    .card,.panel,.workspace,.drawer{background:var(--paper-soft);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(16px)}.stage-card,.method-card{background:rgba(253,250,245,.50);border:1px solid var(--line);box-shadow:var(--shadow-soft);backdrop-filter:blur(10px)}
+    .screen{display:none}.screen.active{display:block}
+    .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:28px;align-items:stretch}
+    .card{border-radius:var(--radius-xl);padding:42px;position:relative;overflow:hidden}.card::after{content:"";position:absolute;right:34px;top:34px;width:44px;height:44px;border:2px solid var(--line-strong);background:linear-gradient(90deg,transparent 0 28%,var(--line-strong) 28% 34%,transparent 34% 46%,var(--line-strong) 46% 52%,transparent 52% 64%,var(--line-strong) 64% 70%,transparent 70%)}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}.eyebrow::before{content:"";width:14px;height:14px;background:var(--accent);display:inline-block}
+    h1{margin:0;font-size:clamp(42px,7vw,86px);line-height:.86;letter-spacing:-.085em;max-width:820px;font-weight:650}
+    h2{margin:0 0 14px;font-size:20px;letter-spacing:-.035em;font-weight:650}
+    h3{margin:0;font-size:24px;letter-spacing:-.045em;font-weight:650}
+    .lead{margin:24px 0 0;max-width:760px;font-size:clamp(17px,2vw,22px);line-height:1.48;color:var(--muted)}
+    .microcopy{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.5}
+    textarea,input,select{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.58);color:var(--ink);border-radius:8px;outline:none;transition:border-color var(--speed),box-shadow var(--speed),background var(--speed)}
+    textarea:focus,input:focus,select:focus{border-color:rgba(255,122,26,.72);box-shadow:0 0 0 4px rgba(255,122,26,.12);background:rgba(255,255,255,.92)}
+    textarea{min-height:220px;resize:vertical;padding:16px;line-height:1.55;white-space:pre-wrap}
+    input,select{padding:12px 14px}
+    .button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .btn{border:0;border-radius:999px;padding:11px 16px;color:var(--ink);background:rgba(23,22,20,.07);transition:transform var(--speed),background var(--speed),color var(--speed),opacity var(--speed),box-shadow var(--speed);font-weight:600;letter-spacing:-.01em}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.08)}.btn.primary{color:#141210;background:var(--accent)}.btn.ghost{background:rgba(255,255,255,.22);border:1px solid var(--line)}.btn.small{font-size:13px;padding:8px 11px}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .start-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+    .radio-grid,.method-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .choice{border:1px solid var(--line);background:rgba(255,255,255,.42);border-radius:8px;padding:12px;display:flex;gap:8px;align-items:flex-start;transition:border-color var(--speed),background var(--speed),transform var(--speed)}.choice:hover{border-color:rgba(255,122,26,.44);background:rgba(255,255,255,.66);transform:translateY(-1px)}
+    .choice input{width:auto;margin-top:4px}
+    .saved-list{display:grid;gap:10px;max-height:300px;overflow:auto}
+    .saved-item{border:1px solid var(--line);background:rgba(255,255,255,.48);border-radius:18px;padding:14px}
+    .layout{display:grid;grid-template-columns:286px minmax(0,1fr);gap:28px;align-items:start}
+    .panel{border-radius:var(--radius-xl);padding:22px;position:sticky;top:18px}.panel::before{content:"";display:block;width:100%;height:1px;background:var(--ink);opacity:.18;margin-bottom:18px}
+    .status-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px}.status-row strong{color:var(--ink)}
+    .progress-meta{display:flex;justify-content:space-between;margin:12px 0 8px;font-size:13px;color:var(--muted)}
+    .progress-track{height:12px;border-radius:999px;background:rgba(30,27,24,.08);overflow:hidden}.progress-fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),#ffb36b);transition:width 420ms ease}
+    .method-list{display:grid;gap:8px;margin-top:18px}
+    .method-tab{display:flex;justify-content:space-between;gap:10px;border:1px solid transparent;width:100%;text-align:left;padding:12px 13px;border-radius:8px;background:rgba(255,255,255,.34);color:var(--muted);transition:border-color var(--speed),background var(--speed),color var(--speed),transform var(--speed)}
+    .method-tab:hover{transform:translateX(2px);color:var(--ink)}.method-tab.active{border-color:rgba(255,122,26,.62);background:var(--accent-soft);color:var(--ink)}.method-tab span:last-child{font-size:12px;color:var(--accent);white-space:nowrap}
+    .workspace{border-radius:var(--radius-xl);min-height:650px;overflow:hidden;position:relative}.workspace::before{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.24);pointer-events:none}.workspace-head{padding:28px 28px 20px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;background:linear-gradient(90deg,rgba(255,255,255,.34),transparent)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.workspace-body{padding:28px;max-width:920px}
+    .stage-card,.method-card{border-radius:var(--radius-lg);padding:22px;margin-bottom:28px;animation:rise 320ms ease both}.stage-card.line-ok{border-color:rgba(78,123,95,.65);background:rgba(78,123,95,.09)}.stage-card.line-bad{border-color:rgba(181,68,56,.65);background:rgba(181,68,56,.08)}.stage-card.line-soft{border-color:rgba(185,133,44,.7);background:rgba(185,133,44,.09)}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .method-title{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:12px}.badge{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:6px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-size:12px;font-weight:800;white-space:nowrap}
+    .grid,.chunk-grid,.vision-grid,.memory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+    .chunk,.vision,.memory-house{border:1px solid var(--line);background:rgba(255,255,255,.44);border-radius:8px;padding:16px;position:relative}.chunk::before,.vision::before,.memory-house::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.0;transition:opacity var(--speed)}.chunk:hover::before,.vision:hover::before,.memory-house:hover::before{opacity:1}.chunk p,.vision p,.memory-house p{margin:0;color:var(--ink);line-height:1.5;white-space:pre-wrap}
+    .mini-label,.chunk-label{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+    .intent-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px;position:relative}.intent-row input.error{border-color:var(--danger);box-shadow:0 0 0 4px rgba(181,68,56,.1)}
+    .tip{display:inline-flex;align-items:center;justify-content:center;width:34px;height:42px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:900;position:relative}
+    .tip:hover:after{content:attr(data-tip);position:absolute;right:0;top:48px;width:260px;background:var(--ink);color:var(--paper);padding:10px 12px;border-radius:14px;font-size:12px;font-weight:500;line-height:1.35;z-index:5}
+    .hint-bubble{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:2;background:var(--ink);color:var(--paper);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.35}.hint-bubble.show{display:block}
+    .trainer-panel{background:linear-gradient(135deg,rgba(255,122,26,.08),rgba(198,155,85,.12));border:1px solid var(--line);border-radius:24px;padding:18px;margin-top:16px}
+    .cloze-text{line-height:2.25;font-size:18px;white-space:pre-wrap}.blank{display:inline-flex;align-items:center;vertical-align:middle;min-width:90px;margin:0 4px}.blank input{height:34px;padding:5px 8px;border-radius:10px;text-align:center}.blank input.ok{border-color:var(--green);background:rgba(78,123,95,.12)}.blank input.bad{border-color:var(--danger);background:rgba(181,68,56,.1)}.blank input.soft{border-color:var(--warn);background:rgba(185,133,44,.13)}
+    .answer-note{font-size:12px;color:var(--muted);display:block;margin-top:4px}.piece-result{border-left:4px solid var(--accent);padding:12px 14px;background:var(--accent-soft);border-radius:12px;margin-top:12px;line-height:1.5}
+    .ovod-stepper{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.step-pill{border:1px solid var(--line);border-radius:999px;padding:8px 11px;color:var(--muted);background:rgba(255,255,255,.38);font-size:13px}.step-pill.active{color:var(--paper);background:var(--accent);border-color:var(--accent)}
+    .detail-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}.select-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}.detail-token,.draggable-word,.drop-slot{border:1px solid var(--line);background:rgba(255,255,255,.52);color:var(--ink);border-radius:999px;padding:10px 12px;text-align:left}.detail-token.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+    .word-bank,.drop-zone{display:flex;gap:8px;flex-wrap:wrap;min-height:58px;padding:12px;border:1px dashed var(--line);border-radius:18px;background:rgba(255,255,255,.28)}.drop-slot{min-width:92px;min-height:42px;background:rgba(30,27,24,.06);color:var(--muted)}
+    .vision-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}.frame-preview{margin-top:12px;padding:12px;border-radius:16px;background:rgba(30,27,24,.06);line-height:1.45}
+    .pictogram-line{font-size:20px;line-height:1.9}.pictogram-word{display:inline-flex;align-items:center;justify-content:center;min-width:34px;margin:3px;padding:4px 8px;border-radius:999px;background:rgba(30,27,24,.07);border:1px solid transparent}.pictogram-word.editable{border-color:rgba(255,122,26,.25);cursor:pointer}
+    .emoji-palette{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.emoji-option{font-size:22px;border:1px solid var(--line);background:white;border-radius:12px;padding:6px 9px}
+    .letter-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}.letter-cell{font-weight:900;color:var(--accent-deep);text-align:center}
+    .flip-card{perspective:1000px;margin-bottom:16px}.flip-inner{position:relative;min-height:280px;transition:transform .5s;transform-style:preserve-3d}.flip-card.flipped .flip-inner{transform:rotateY(180deg)}.flip-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);background:rgba(255,255,255,.52);border-radius:20px;padding:18px;overflow:auto}.flip-back{transform:rotateY(180deg)}
+    .schedule{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.schedule-item{padding:14px;border-radius:18px;background:rgba(255,255,255,.48);border:1px solid var(--line);text-align:center}.schedule-item.active{background:var(--accent-soft);border-color:rgba(255,122,26,.35)}.schedule-item strong{display:block;font-size:24px;color:var(--accent-deep)}.timer-face{font-size:42px;font-weight:900;letter-spacing:-.04em;margin:14px 0;color:var(--accent-deep)}
+    .score-big{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-weight:900}.tiny-note{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.45}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:12px 16px;border-radius:999px;box-shadow:var(--shadow);transition:opacity var(--speed),transform var(--speed);z-index:20;max-width:calc(100% - 32px);text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .contact-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:34px;max-width:560px}
+    .contact-strip span{min-height:92px;border:1px solid rgba(23,22,20,.18);background:rgba(255,255,255,.38);position:relative;overflow:hidden;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+    .contact-strip span::after{content:"";position:absolute;right:12px;top:12px;width:12px;height:12px;background:var(--accent)}
+    .contact-strip strong{font-size:30px;line-height:.9;letter-spacing:-.06em;font-weight:650;color:var(--ink)}
+    .contact-strip em{font-style:normal;font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
+
+
+    .hero-action{font-size:16px;padding:13px 20px}
+    .recommend-note{margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.45;border-left:3px solid var(--accent);padding-left:10px}
+    .mode-banner{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:7px 11px;border:1px solid rgba(255,122,26,.38);background:rgba(255,122,26,.10);color:var(--accent-deep);border-radius:999px;font-size:13px;font-weight:800}
+    .workspace .method-card,.workspace .stage-card{background:rgba(253,250,245,.82);box-shadow:none}
+    .workspace .method-card{border-color:rgba(23,22,20,.12)}
+    .workspace .stage-card{border-color:rgba(23,22,20,.10)}
+    .next-step{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:14px 16px;border:1px solid rgba(255,122,26,.35);background:rgba(255,122,26,.09);border-radius:8px}
+    .next-step strong{display:block;margin-bottom:2px}
+    .saved-type{display:inline-flex;margin-bottom:6px;padding:5px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-size:12px;font-weight:800}
+    .saved-date{color:var(--muted);font-size:12px;margin-top:4px}
+    .word-selected{background:var(--accent)!important;color:#141210!important;border-color:var(--accent)!important}
+
+    @media(max-width:920px){.hero,.layout,.workspace-head,.start-grid{grid-template-columns:1fr}.panel{position:static}.toolbar{justify-content:flex-start}}@media(max-width:560px){body::after,.app::before,.app::after{display:none}.app{width:min(100% - 18px,1180px);padding-top:12px}.card,.panel,.workspace-body,.workspace-head{padding:18px}.schedule,.radio-grid,.method-pick{grid-template-columns:1fr}.intent-row{grid-template-columns:1fr}.tip:hover:after{right:auto;left:0}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section id="startScreen" class="screen active">
+      <div class="hero">
+        <div class="card">
+          <div class="eyebrow">🎭 тренажёр запоминания текста</div>
+          <h1>Партитура памяти</h1>
+          <p class="lead">Это интерактивный тренажёр, который помогает запоминать текст через действие, образы, символы, первые буквы, интервалы и постепенное исчезновение слов.</p>
+          <div class="contact-strip" aria-label="Сценарий работы">
+            <span><strong>01</strong><em>текст</em></span>
+            <span><strong>02</strong><em>метод</em></span>
+            <span><strong>03</strong><em>репетиция</em></span>
+          </div>
+
+          <div class="start-grid">
+            <div>
+              <h2>Ввод текста</h2>
+              <p class="microcopy">Строго выбери тип текста. Стихотворение будет учиться по строчкам, проза будет делиться на смысловые куски.</p>
+              <textarea id="sourceText" placeholder="Вставь стихотворение или прозу. Для стихотворения сохраняй переносы строк."></textarea>
+
+              <div class="radio-grid">
+                <label class="choice"><input type="radio" name="textType" value="poem" checked><span><strong>Стихотворение</strong><br><span class="tiny-note">Учится по строкам и строфам.</span></span></label>
+                <label class="choice"><input type="radio" name="textType" value="prose"><span><strong>Проза</strong><br><span class="tiny-note">Делится на абзацы и куски.</span></span></label>
+              </div>
+
+              <h2 style="margin-top:18px;">Механика</h2>
+              <div class="method-pick" id="startMethodPick"></div><p class="recommend-note">Не знаешь, с чего начать? Выбери «Куски и задачи» — это базовая механика для первого разбора текста.</p>
+
+              <div class="button-row">
+                <button class="btn primary hero-action" id="startBtn">Начать репетицию</button>
+                <button class="btn ghost" id="randomBtn">Рандомный текст</button>
+                <button class="btn ghost" id="resetStartBtn">Сброс</button>
+              </div>
+            </div>
+
+            <div>
+              <h2>Мои тексты</h2>
+              <p class="microcopy">Сохраняй тексты и возвращайся к ним позже. Данные хранятся в браузере.</p>
+              <div class="saved-list" id="savedListStart"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trainerScreen" class="screen">
+      <div class="layout">
+        <aside class="panel">
+          <button class="btn ghost" id="backHomeBtn">К старту</button>
+          <div style="margin-top:18px;">
+            <div class="status-row"><span>Состояние</span><strong id="stateLabel">разбор</strong></div>
+            <div class="status-row"><span>Тип текста</span><strong id="typeLabel">стих</strong></div>
+            <div class="status-row"><span>Техника</span><strong id="methodLabel">куски</strong></div>
+            <div class="status-row"><span>Репетиции</span><strong id="sessionCount">0</strong></div>
+            <div class="status-row"><span>Уровень</span><strong id="levelLabel">разведка</strong></div>
+            <div class="progress-meta"><span>Прогресс</span><span id="progressLabel">0%</span></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+          <div class="button-row">
+            <button class="btn primary small" id="saveBtn">Сохранить</button>
+            <button class="btn ghost small" id="editBtn">Исправить текст</button>
+          </div>
+          <div class="method-list" id="methodList"></div>
+        </aside>
+
+        <section class="workspace">
+          <div class="workspace-head">
+            <div>
+              <h2 id="workspaceTitle">Тренажёр</h2>
+              <p class="microcopy" id="workspaceHint">Выбери технику и начни тренировку.</p>
+            </div>
+            <div class="toolbar">
+              <button class="btn primary small" id="practiceBtn">Потренироваться</button>
+              <button class="btn ghost small" id="finalBtn" disabled>Финальная проверка</button>
+            </div>
+          </div>
+          <div class="workspace-body" id="workspaceBody"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =============================
+    // STATE, CONSTANTS AND DOM
+    // =============================
+    const methods = [
+      { id:"chunks", name:"Куски и задачи", group:"анализ" },
+      { id:"ovod", name:"ОВОД", group:"шаги" },
+      { id:"visions", name:"Метод видений", group:"образы" },
+      { id:"pictograms", name:"Пиктограммы", group:"символы" },
+      { id:"lanier", name:"Система Ланье", group:"буквы" },
+      { id:"recall", name:"Вспомнить без подглядывания", group:"карточки" },
+      { id:"spacing", name:"Интервальные повторения", group:"таймер" },
+      { id:"fade", name:"Исчезающий текст", group:"пропуски" }
+    ];
+
+    const state = {
+      text:"",
+      type:"poem",
+      method:"chunks",
+      mode:"setup",
+      sessions:0,
+      progress:0,
+      level:30,
+      chunkIntents:{},
+      ovodStep:0,
+      ovodUnit:0,
+      detailsPage:0,
+      selectedChaosWord:null,
+      visionFrames:{},
+      pictos:{},
+      randomOrder:false,
+      timeLeft:120,
+      timer:null,
+      scores:{}
+    };
+
+    const samples = [
+      {type:"poem", title:"Ф. Тютчев, Зима недаром злится", text:"Зима недаром злится,\nПрошла её пора,\nВесна в окно стучится\nИ гонит со двора.\n\nИ всё засуетилось,\nВсё нудит Зиму вон,\nИ жаворонки в небе\nУж подняли трезвон."},
+      {type:"poem", title:"Ф. Тютчев, Весенняя гроза", text:"Люблю грозу в начале мая,\nКогда весенний, первый гром,\nКак бы резвяся и играя,\nГрохочет в небе голубом."},
+      {type:"prose", title:"Учебный монолог", text:"Я пришёл сюда не спорить. Я пришёл понять, почему ты молчишь. Если в этом доме ещё есть правда, скажи её сейчас. Я устал угадывать по твоим паузам. Мне нужен не ответ красивый, а настоящий."}
+    ];
+
+    const emojiSet = ["❄️","🌱","🌿","🔥","💧","🌙","☀️","⚡","🏠","🪟","🚪","❤️","⚖️","🧠","🎭","🕯️","🌪️","🪨","🪽","🔔","🌊","🫧","🗝️","👁️"];
+    const semanticEmoji = {
+      злится:["😬","😡","👹","💢","🌪️"],
+      злиться:["😬","😡","👹","💢","🌪️"],
+      зима:["❄️","🥶","🌨️","🧊"],
+      зиму:["❄️","🥶","🌨️","🧊"],
+      весна:["🌱","🌿","🌸","☀️"],
+      весну:["🌱","🌿","🌸","☀️"],
+      окно:["🪟","🏠","👁️","☀️"],
+      небо:["🌌","☁️","🪽","🔔"],
+      небе:["🌌","☁️","🪽","🔔"],
+      гром:["⚡","🌩️","🥁","💥"],
+      правда:["⚖️","🕯️","🗝️","👁️"],
+      молчишь:["🤐","🫥","🌫️","…"],
+      любит:["❤️","🫀","🔥","🌹"],
+      люблю:["❤️","🫀","🔥","🌹"]
+    };
+    function getEmojiOptions(word){
+      const key=hardClean(word);
+      if(semanticEmoji[key]) return semanticEmoji[key];
+      if(key.includes("зл")) return semanticEmoji.злится;
+      if(key.includes("зим")) return semanticEmoji.зима;
+      if(key.includes("весн")) return semanticEmoji.весна;
+      if(key.includes("правд")) return semanticEmoji.правда;
+      if(key.includes("молч")) return semanticEmoji.молчишь;
+      return emojiSet;
+    }
+    const emojiMap = {зима:"❄️",зиму:"❄️",весна:"🌱",весну:"🌱",окно:"🪟",двор:"🏠",двора:"🏠",небо:"🌌",небе:"🌌",люблю:"❤️",гром:"⚡",правда:"⚖️",молчишь:"🤐",дом:"🏠"};
+    const verbBank = ["добиться","убедить","остановить","защитить","вернуть","раскрыть","потребовать","разговорить","вытеснить","удержать","признаться","прояснить"];
+
+    const $ = id => document.getElementById(id);
+    const els = {
+      startScreen:$("startScreen"), trainerScreen:$("trainerScreen"), sourceText:$("sourceText"), startBtn:$("startBtn"),
+      randomBtn:$("randomBtn"), resetStartBtn:$("resetStartBtn"), startMethodPick:$("startMethodPick"), savedListStart:$("savedListStart"),
+      backHomeBtn:$("backHomeBtn"), saveBtn:$("saveBtn"), editBtn:$("editBtn"), methodList:$("methodList"), workspaceBody:$("workspaceBody"),
+      workspaceTitle:$("workspaceTitle"), workspaceHint:$("workspaceHint"), stateLabel:$("stateLabel"), typeLabel:$("typeLabel"),
+      methodLabel:$("methodLabel"), sessionCount:$("sessionCount"), levelLabel:$("levelLabel"), progressFill:$("progressFill"),
+      progressLabel:$("progressLabel"), practiceBtn:$("practiceBtn"), finalBtn:$("finalBtn"), toast:$("toast")
+    };
+
+    function esc(v){return String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
+    function toast(m){els.toast.textContent=m;els.toast.classList.add("show");setTimeout(()=>els.toast.classList.remove("show"),2200)}
+    function softClean(w){return String(w).toLowerCase().replaceAll("ё","е").replace(/[^а-яa-z0-9 ]/gi,"").replace(/\s+/g," ").trim()}
+    function hardClean(w){return String(w).toLowerCase().replaceAll("ё","е").replace(/[^а-яa-z0-9]/gi,"")}
+    function words(t){return String(t).trim().split(/\s+/).filter(Boolean)}
+    function lines(t){return String(t).split("\n").map(x=>x.trim()).filter(Boolean)}
+    function stanzas(t){return String(t).split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean)}
+    function sentences(t){return String(t).replace(/\n+/g," ").match(/[^.!?…]+[.!?…]*/g)?.map(s=>s.trim()).filter(Boolean) || []}
+    function units(){
+      if(state.type==="poem") return stanzas(state.text).length ? stanzas(state.text) : lines(state.text);
+      const ps = state.text.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+      if(ps.length>1) return ps;
+      const s = sentences(state.text);
+      let out=[]; for(let i=0;i<s.length;i+=2) out.push(s.slice(i,i+2).join(" "));
+      return out.length ? out : [state.text];
+    }
+    function displayText(t){return esc(t).replace(/\n/g,"<br>")}
+    function getType(){return document.querySelector("input[name='textType']:checked").value}
+    function setType(v){document.querySelector(`input[name='textType'][value='${v}']`).checked=true}
+
+    // =============================
+    // START SCREEN AND SAVED TEXTS
+    // =============================
+    function renderStartMethods(){
+      els.startMethodPick.innerHTML = methods.map(m => `
+        <label class="choice"><input type="radio" name="startMethod" value="${m.id}" ${state.method===m.id ? "checked" : ""}><span><strong>${m.name}</strong><br><span class="tiny-note">${m.group}</span></span></label>
+      `).join("");
+    }
+
+    function renderSavedStart(){
+      const list = JSON.parse(localStorage.getItem("memoryTrainerTexts") || "[]");
+      els.savedListStart.innerHTML = list.length ? list.map(item => `
+        <div class="saved-item">
+          <span class="saved-type">${item.type==="poem" ? "стихотворение" : "проза"}</span>
+          <strong>${esc(item.title)}</strong>
+          <p class="tiny-note">Прогресс ${item.progress || 0}%</p>
+          <div class="saved-date">${item.date || "дата не сохранена"}</div>
+          <div class="button-row">
+            <button class="btn small primary" data-load="${item.id}">Открыть</button>
+            <button class="btn small ghost" data-delete="${item.id}">Удалить</button>
+          </div>
+        </div>
+      `).join("") : `<p class="microcopy">Пока пусто. Сохрани первый текст, и здесь появится маленькая библиотека.</p>`;
+
+      els.savedListStart.querySelectorAll("[data-load]").forEach(btn=>{
+        btn.onclick=()=>{
+          const item=list.find(x=>x.id==btn.dataset.load);
+          if(!item) return;
+          els.sourceText.value=item.text;
+          state.text=item.text;
+          state.type=item.type;
+          state.progress=item.progress||0;
+          setType(item.type);
+          state.method=item.method || "chunks";
+          renderStartMethods();
+          toast("Текст открыт");
+        }
+      });
+      els.savedListStart.querySelectorAll("[data-delete]").forEach(btn=>{
+        btn.onclick=()=>{
+          localStorage.setItem("memoryTrainerTexts", JSON.stringify(list.filter(x=>x.id!=btn.dataset.delete)));
+          renderSavedStart();
+        }
+      });
+    }
+
+    function goTrainer(){
+      const text = els.sourceText.value.trim();
+      if(!text){toast("Сначала вставь текст");return}
+      state.text=text;
+      state.type=getType();
+      const picked=document.querySelector("input[name='startMethod']:checked");
+      state.method=picked ? picked.value : "chunks";
+      state.mode="setup";
+      state.scores={};
+      state.sessions++;
+      els.startScreen.classList.remove("active");
+      els.trainerScreen.classList.add("active");
+      renderMethods();
+      render();
+    }
+
+    function goStart(){
+      els.trainerScreen.classList.remove("active");
+      els.startScreen.classList.add("active");
+      els.sourceText.value=state.text;
+      setType(state.type);
+      renderStartMethods();
+      renderSavedStart();
+    }
+
+    function saveCurrent(){
+      if(!state.text){toast("Нечего сохранять");return}
+      const list = JSON.parse(localStorage.getItem("memoryTrainerTexts") || "[]");
+      list.unshift({id:Date.now(),title:state.text.replace(/\s+/g," ").slice(0,46) || "Текст",text:state.text,type:state.type,method:state.method,progress:state.progress,date:new Date().toLocaleDateString("ru-RU")});
+      localStorage.setItem("memoryTrainerTexts", JSON.stringify(list.slice(0,30)));
+      toast("Текст сохранён");
+      renderSavedStart();
+    }
+
+    // =============================
+    // TRAINER NAVIGATION AND META
+    // =============================
+    function renderMethods(){
+      els.methodList.innerHTML = methods.map(m=>`
+        <button class="method-tab ${state.method===m.id ? "active" : ""}" data-method="${m.id}">
+          <span>${m.name}</span><span>${m.group}</span>
+        </button>
+      `).join("");
+      els.methodList.querySelectorAll(".method-tab").forEach(btn=>{
+        btn.onclick=()=>{state.method=btn.dataset.method;state.mode="setup";state.ovodStep=0;renderMethods();render()}
+      });
+    }
+
+    function averageScore(){
+      const values=Object.values(state.scores).filter(v=>typeof v==="number"&&!Number.isNaN(v));
+      if(!values.length) return 0;
+      return Math.round(values.reduce((a,b)=>a+b,0)/values.length);
+    }
+
+    function recordScore(key,score){
+      state.scores[key]=Math.max(0,Math.min(100,Math.round(score)));
+      meta();
+    }
+
+    function meta(extra=0){
+      const realScore=averageScore();
+      const setupBonus=state.text ? 12 : 0;
+      const modeBonus=state.mode==="practice" ? 8 : 0;
+      state.progress=Math.min(100,Math.round(setupBonus+modeBonus+realScore*.8+extra));
+      els.stateLabel.textContent=state.mode==="practice" ? "тренировка" : "разбор";
+      els.typeLabel.textContent=state.type==="poem" ? "стих" : "проза";
+      els.methodLabel.textContent=(methods.find(m=>m.id===state.method)||methods[0]).name.toLowerCase();
+      els.sessionCount.textContent=state.sessions;
+      els.levelLabel.textContent=state.progress>=90 ? "сцена" : state.progress>=75 ? "допуск" : "сборка";
+      els.progressFill.style.width=state.progress+"%";
+      els.progressLabel.textContent=state.progress+"%";
+      els.finalBtn.disabled=state.progress<75;
+      const banner=document.getElementById("modeBanner");
+      if(banner) banner.textContent=state.mode==="practice" ? "Сейчас: запоминаем текст" : "Сейчас: разбираем текст";
+    }
+
+    function render(){
+      meta();
+      const m=methods.find(x=>x.id===state.method);
+      els.workspaceTitle.textContent=m.name;
+      els.workspaceHint.textContent=getHint(state.method);
+      if(state.mode==="practice") return renderPractice();
+      const map={chunks:renderChunks,ovod:renderOvod,visions:renderVisions,pictograms:renderPictograms,lanier:renderLanier,recall:renderRecall,spacing:renderSpacing,fade:renderFade};
+      map[state.method]();
+    }
+
+    function getHint(id){
+      return {
+        chunks:"Сначала задаём действие каждому куску. Потом учим текст через пропуски внутри этого действия.",
+        ovod:"ОВОД работает по единицам текста. Для стихотворения сохраняются строки, для прозы абзацы и смысловые куски.",
+        visions:"Пользователь сам фиксирует кадр: цвет, свет, место. Потом по кадрам восстанавливает текст.",
+        pictograms:"Пользователь сам задаёт символы. Повторяющиеся слова сразу получают уже выбранный знак.",
+        lanier:"Каждый дом можно проверять отдельно: буква слева, слово справа, ошибка видна на месте.",
+        recall:"Проза учится карточками с переворотом туда и обратно. Стихотворение учится по строкам.",
+        spacing:"Таймер плюс текст перед глазами. Когда прозвенит, возвращаемся к повторению.",
+        fade:"Слова исчезают, но пунктуация остаётся. Пропуски проверяются поэтапно."
+      }[id];
+    }
+
+    function renderPractice(){
+      if(state.method==="chunks") return renderClozePractice("Куски и задачи: пропуски по кускам", units(), true);
+      if(state.method==="ovod") return renderOvodPractice();
+      if(state.method==="visions") return renderVisionPractice();
+      if(state.method==="lanier") return renderLanierPractice();
+      if(state.method==="recall") return renderRecall();
+      if(state.method==="fade") return renderClozePractice("Исчезающий текст", units(), false);
+      if(state.method==="pictograms") return renderPictoPractice();
+      return renderClozePractice("Тренировка", units(), false);
+    }
+
+    function aiVerb(text){
+      const l=text.toLowerCase();
+      if(l.includes("молч")) return "разговорить";
+      if(l.includes("правд")) return "добиться";
+      if(l.includes("злится")||l.includes("гонит")) return "вытеснить";
+      if(l.includes("люблю")) return "признаться";
+      if(l.includes("почему")||l.includes("понять")) return "выяснить";
+      return verbBank[Math.floor(Math.random()*verbBank.length)];
+    }
+    function isVerb(v){const x=hardClean(v);return verbBank.includes(x)||/(ть|ться|ти|чь|ать|ять|еть|ить|уть|ировать)$/.test(x)}
+
+    // =============================
+    // METHOD: CHUNKS AND ACTION VERBS
+    // =============================
+    function renderChunks(){
+      const u=units();
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>Куски и задачи</h3><span class="badge">Станиславский</span></div>
+          <p class="microcopy">Для каждого блока введи глагол действия. Если поле пустое больше 10 секунд, появится подсказка. Если введена не та часть речи, поле подсветится.</p>
+          <div class="chunk-grid">
+            ${u.map((piece,i)=>`
+              <div class="chunk">
+                <div class="chunk-label">${state.type==="poem" ? "Строфа" : "Кусок"} ${i+1}</div>
+                <p>${displayText(piece)}</p>
+                <div class="intent-row">
+                  <input data-intent="${i}" value="${esc(state.chunkIntents[i]||"")}" placeholder="Введи глагол действия">
+                  <span class="tip" data-tip="Примеры: добиться, остановить, разговорить, вытеснить, удержать.">?</span>
+                  <div class="hint-bubble" id="bubble${i}"></div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="next-step"><div><strong>Разбор завершён?</strong><span class="tiny-note">Переходи к тренировке только когда у каждого куска есть глагол действия.</span></div><button class="btn primary" id="chunksPracticeBtn">Перейти к тренировке</button></div>
+        </div>`;
+      const inputs=[...els.workspaceBody.querySelectorAll("[data-intent]")];
+      inputs.forEach(input=>{
+        let timer;
+        const i=input.dataset.intent;
+        input.onfocus=()=>{
+          clearTimeout(timer);
+          timer=setTimeout(()=>{
+            if(!input.value.trim()){
+              const v=aiVerb(u[i]);
+              const bubble=$("bubble"+i);
+              bubble.innerHTML=`Подсказка: можно попробовать <strong>${v}</strong>.`;
+              bubble.classList.add("show");
+              bubble.onclick=()=>{input.value=v;state.chunkIntents[i]=v;bubble.classList.remove("show")}
+            }
+          },10000);
+        };
+        input.oninput=()=>{state.chunkIntents[i]=input.value;input.classList.remove("error");$("bubble"+i).classList.remove("show")};
+        input.onblur=()=>{
+          clearTimeout(timer);
+          if(input.value.trim()&&!isVerb(input.value)){
+            input.classList.add("error");
+            const v=aiVerb(u[i]);
+            const bubble=$("bubble"+i);
+            bubble.innerHTML=`Это не похоже на глагол действия. Может подойти: <strong>${v}</strong>.`;
+            bubble.classList.add("show");
+          }
+        }
+      });
+      $("chunksPracticeBtn").onclick=()=>{
+        const bad=inputs.filter(x=>!isVerb(x.value));
+        if(bad.length){bad[0].focus();bad[0].classList.add("error");toast("Сначала поправим глаголы действия");return}
+        state.mode="practice";render();
+      }
+    }
+
+    const preps = new Set(["в","во","к","ко","с","со","у","о","об","обо","от","до","за","на","по","из","и","а"]);
+    function tokenizeCloze(text){
+      const parts = String(text).match(/[А-Яа-яЁёA-Za-z0-9]+|[\s]+|[^\sА-Яа-яЁёA-Za-z0-9]+/g) || [];
+      const tokens=[];
+      for(let i=0;i<parts.length;i++){
+        const p=parts[i];
+        if(/^[А-Яа-яЁёA-Za-z0-9]+$/.test(p)){
+          let display=p, answer=p;
+          const nextSpace=parts[i+1] && /^\s+$/.test(parts[i+1]);
+          const nextWord=parts[i+2] && /^[А-Яа-яЁёA-Za-z0-9]+$/.test(parts[i+2]);
+          if(preps.has(p.toLowerCase().replaceAll("ё","е")) && nextSpace && nextWord){
+            display=p+parts[i+1]+parts[i+2];
+            answer=display;
+            i+=2;
+          }
+          tokens.push({type:"word",display,answer});
+        } else {
+          tokens.push({type:"punct",display:p});
+        }
+      }
+      return tokens;
+    }
+
+    function makeCloze(piece, level, pieceIndex){
+      const tokens=tokenizeCloze(piece);
+      const wordPositions=tokens.map((t,i)=>t.type==="word"?i:null).filter(i=>i!==null);
+      const count=Math.max(1,Math.floor(wordPositions.length*level/100));
+      const hidden=new Set();
+      for(let i=0;i<count;i++) hidden.add(wordPositions[(i*3+1)%wordPositions.length]);
+      return tokens.map((t,i)=>{
+        if(t.type==="punct") return esc(t.display);
+        if(hidden.has(i)) return `<span class="blank"><input data-piece="${pieceIndex}" data-answer="${esc(softClean(t.answer))}" data-raw="${esc(t.answer)}" placeholder="…"></span>`;
+        return esc(t.display);
+      }).join("");
+    }
+
+    function renderClozePractice(title,pieces,showActions){
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>${title}</h3><span class="badge">сложность ${state.level}%</span></div>
+          <p class="microcopy">Пунктуация, тире и дефисы не скрываются и не проверяются. «е» и «ё» считаются одинаковыми. Предлог с коротким словом может схлопываться в один пропуск, например «в небе».</p>
+          <input id="levelRange" type="range" min="5" max="95" step="5" value="${state.level}">
+          <div class="trainer-panel">
+            ${pieces.map((p,i)=>`
+              <div class="stage-card" id="pieceCard${i}">
+                <div class="chunk-label">${showActions ? `Действие: ${esc(state.chunkIntents[i]||aiVerb(p))}` : `Блок ${i+1}`}</div>
+                <div class="cloze-text">${makeCloze(p,state.level,i)}</div>
+                <div class="button-row">
+                  <button class="btn small primary" data-check-piece="${i}">Проверить блок ${i+1}</button>
+                  <button class="btn small ghost" data-show-piece="${i}">Показать верные слова</button>
+                  <button class="btn small ghost" data-reset-piece="${i}">Сбросить блок</button>
+                </div>
+                <div id="pieceResult${i}"></div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="button-row">
+            <button class="btn ghost" id="easierBtn">Сделать легче</button>
+            <button class="btn ghost" id="harderBtn">Сделать сложнее</button>
+          </div>
+        </div>`;
+      $("levelRange").oninput=e=>{state.level=Number(e.target.value);renderClozePractice(title,pieces,showActions)};
+      $("easierBtn").onclick=()=>{state.level=Math.max(5,state.level-10);renderClozePractice(title,pieces,showActions)};
+      $("harderBtn").onclick=()=>{state.level=Math.min(95,state.level+10);renderClozePractice(title,pieces,showActions)};
+      els.workspaceBody.querySelectorAll("[data-check-piece]").forEach(b=>b.onclick=()=>checkPiece(b.dataset.checkPiece));
+      els.workspaceBody.querySelectorAll("[data-show-piece]").forEach(b=>b.onclick=()=>showPieceAnswers(b.dataset.showPiece));
+      els.workspaceBody.querySelectorAll("[data-reset-piece]").forEach(b=>b.onclick=()=>resetPiece(b.dataset.resetPiece));
+    }
+
+    function checkPiece(i){
+      const inputs=[...document.querySelectorAll(`input[data-piece="${i}"]`)];
+      let ok=0, soft=0, missed=[];
+      inputs.forEach(inp=>{
+        const val=softClean(inp.value);
+        const ans=inp.dataset.answer;
+        inp.classList.remove("ok","bad","soft");
+        const note=inp.parentElement.querySelector(".answer-note");
+        if(note) note.remove();
+        if(!val){
+          inp.classList.add("bad");
+          missed.push(`пусто вместо «${inp.dataset.raw}»`);
+        } else if(val===ans){
+          inp.classList.add("ok"); ok++;
+        } else if(isSoftForm(val, ans)){
+          inp.classList.add("soft"); soft++;
+          inp.insertAdjacentHTML("afterend", `<span class="answer-note">Похоже на нужное слово, но проверь форму: «${esc(inp.dataset.raw)}».</span>`);
+        } else {
+          inp.classList.add("bad");
+          inp.insertAdjacentHTML("afterend", `<span class="answer-note">Нужно: «${esc(inp.dataset.raw)}».</span>`);
+          missed.push(`«${inp.value || "пусто"}» вместо «${inp.dataset.raw}»`);
+        }
+      });
+      const score=inputs.length?Math.round((ok+soft*.5)/inputs.length*100):100;
+      $("pieceResult"+i).innerHTML=`<div class="piece-result"><strong>Итог блока: ${score}%</strong><br>Верно: ${ok}. Мягких ошибок формы: ${soft}. ${missed.length ? "Проверь: "+missed.slice(0,4).join("; ")+"." : "Блок звучит уверенно."}</div>`;
+      state.sessions++; recordScore(`piece-${state.method}-${i}`,score);
+    }
+
+    function isSoftForm(val,ans){
+      if(!val||!ans) return false;
+      const a=hardClean(val), b=hardClean(ans);
+      return a.length>3 && b.length>3 && (a.slice(0,3)===b.slice(0,3) || a.slice(0,4)===b.slice(0,4));
+    }
+    function showPieceAnswers(i){
+      document.querySelectorAll(`input[data-piece="${i}"]`).forEach(inp=>{inp.value=inp.dataset.raw});
+    }
+    function resetPiece(i){
+      document.querySelectorAll(`input[data-piece="${i}"]`).forEach(inp=>{inp.value="";inp.classList.remove("ok","bad","soft");const note=inp.parentElement.querySelector(".answer-note"); if(note) note.remove()});
+      const res=$("pieceResult"+i); if(res) res.innerHTML="";
+    }
+
+    // =============================
+    // METHOD: ОВОД
+    // =============================
+    function renderOvod(){
+      const u=units(); const item=u[state.ovodUnit]||u[0]; const step=state.ovodStep;
+      const stepNames=["Суть","Детали","Хаос","Пересказ"];
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>ОВОД</h3><span class="badge">${state.type==="poem" ? "строка/строфа" : "кусок"} ${state.ovodUnit+1} из ${u.length}</span></div>
+          <div class="ovod-stepper">${stepNames.map((s,i)=>`<span class="step-pill ${i===step?"active":""}">${i+1}. ${s}</span>`).join("")}</div>
+          <div class="stage-card"><div class="chunk-label">Исходный блок</div><p>${displayText(item)}</p></div>
+          ${ovodContent(item)}
+          <div class="button-row">
+            <button class="btn ghost" id="ovodPrev">Назад</button>
+            <button class="btn primary" id="ovodNext">Дальше</button>
+            <button class="btn ghost" id="ovodNextUnit">Следующий блок</button>
+          </div>
+        </div>`;
+      bindOvod(item,u);
+    }
+
+    function ovodContent(item){
+      if(state.ovodStep===0) return `<label class="mini-label">Суть в 2 словах</label><input id="ovodCore" placeholder="например: зима сопротивляется">`;
+      if(state.ovodStep===1){
+        const ws=words(item); const per=14; const pages=Math.max(1,Math.ceil(ws.length/per)); const page=Math.min(state.detailsPage,pages-1); const visible=ws.slice(page*per,page*per+per);
+        return `<p class="microcopy">Выдели важные детали. Страница ${page+1} из ${pages}.</p><div class="detail-pager"><button class="btn small ghost" id="detailPrev">Назад</button><span>${page+1} из ${pages}</span><button class="btn small ghost" id="detailNext">Дальше</button></div><div class="select-grid">${visible.map(w=>`<button class="detail-token">${esc(w)}</button>`).join("")}</div>`;
+      }
+      if(state.ovodStep===2){
+        const ws=words(item).slice(0,18);
+        return `<p class="microcopy">Перетащи слова в пустые места по порядку. Или нажми слово, затем нажми нужное место.</p><div class="drop-zone">${ws.map((_,i)=>`<span class="drop-slot" data-slot="${i}">место ${i+1}</span>`).join("")}</div><div class="word-bank">${[...ws].sort(()=>Math.random()-.5).map(w=>`<button class="draggable-word" draggable="true" data-word="${esc(w)}">${esc(w)}</button>`).join("")}</div>`;
+      }
+      return `<label class="mini-label">Перескажи блок</label><textarea id="ovodRecall" placeholder="Перескажи смысл своими словами"></textarea><button class="btn primary" id="ovodCheck">Получить комментарий</button><button class="btn ghost" id="ovodRetry">Попробовать ещё раз</button><div id="ovodResult"></div>`;
+    }
+
+    function bindOvod(item,u){
+      $("ovodPrev").onclick=()=>{state.ovodStep=Math.max(0,state.ovodStep-1);renderOvod()};
+      $("ovodNext").onclick=()=>{state.ovodStep=Math.min(3,state.ovodStep+1);renderOvod()};
+      $("ovodNextUnit").onclick=()=>{state.ovodUnit=(state.ovodUnit+1)%u.length;state.ovodStep=0;state.detailsPage=0;renderOvod()};
+      const dp=$("detailPrev"), dn=$("detailNext");
+      if(dp) dp.onclick=()=>{state.detailsPage=Math.max(0,state.detailsPage-1);renderOvod()};
+      if(dn) dn.onclick=()=>{state.detailsPage++;renderOvod()};
+      document.querySelectorAll(".detail-token").forEach(b=>b.onclick=()=>b.classList.toggle("active"));
+      bindDrag();
+      const chk=$("ovodCheck");
+      if(chk) chk.onclick=()=>{
+        const ans=$("ovodRecall").value;
+        const score=similarity(item,ans);
+        const missed=words(item).map(softClean).filter(w=>w&&!words(ans).map(softClean).includes(w)).slice(0,5);
+        $("ovodResult").innerHTML=`<div class="piece-result"><strong>Смысловое попадание: ${score}%</strong><br>Вы уловили ${score>65 ? "основной ход" : "часть хода"}. Ещё стоит вернуть: ${missed.join(", ") || "ключевые детали на месте"}.</div>`;
+        state.sessions++; recordScore(`ovod-${state.ovodUnit}`,score);
+      };
+      const retry=$("ovodRetry"); if(retry) retry.onclick=()=>{$("ovodRecall").value="";$("ovodResult").innerHTML=""};
+    }
+
+    function bindDrag(){
+      let current=null;
+      document.querySelectorAll(".draggable-word").forEach(w=>{
+        w.ondragstart=()=>current=w;
+        w.onclick=()=>{
+          document.querySelectorAll(".draggable-word").forEach(x=>x.classList.remove("word-selected"));
+          state.selectedChaosWord=w;
+          w.classList.add("word-selected");
+        };
+      });
+      document.querySelectorAll(".drop-slot").forEach(s=>{
+        s.ondragover=e=>e.preventDefault();
+        s.ondrop=()=>{if(current){s.textContent=current.dataset.word;s.dataset.value=current.dataset.word;current.remove()}};
+        s.onclick=()=>{
+          if(state.selectedChaosWord){
+            s.textContent=state.selectedChaosWord.dataset.word;
+            s.dataset.value=state.selectedChaosWord.dataset.word;
+            state.selectedChaosWord.remove();
+            state.selectedChaosWord=null;
+          }
+        };
+      });
+    }
+
+    function renderOvodPractice(){renderClozePractice("ОВОД: закрепление текущего блока",[units()[state.ovodUnit] || state.text],false)}
+
+    // =============================
+    // METHOD: VISIONS
+    // =============================
+    function renderVisions(){
+      const u=state.type==="poem" ? stanzas(state.text) : units();
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>Метод видений</h3><span class="badge">кадры пользователя</span></div>
+          <p class="microcopy">Опиши каждый кадр сам: цвет, свет, место. Здесь нет внешнего ИИ, кадр фиксируется твоим описанием.</p>
+          <div class="vision-grid">
+            ${u.map((piece,i)=>{const f=state.visionFrames[i]||{};return`
+              <div class="vision">
+                <strong>Кадр ${i+1}</strong>
+                <p>${displayText(piece)}</p>
+                <div class="vision-inputs">
+                  <input data-frame="${i}" data-k="color" placeholder="цвет" value="${esc(f.color||"")}">
+                  <input data-frame="${i}" data-k="light" placeholder="свет" value="${esc(f.light||"")}">
+                  <input data-frame="${i}" data-k="place" placeholder="место" value="${esc(f.place||"")}">
+                </div>
+                <div class="frame-preview" id="framePreview${i}">${frameText(f)}</div>
+                <button class="btn small ghost" data-fix-frame="${i}">Зафиксировать кадр</button>
+              </div>`}).join("")}
+          </div>
+          <div class="next-step"><div><strong>Кадры зафиксированы?</strong><span class="tiny-note">Теперь попробуй восстановить текст по своим видениям.</span></div><div class="button-row"><button class="btn primary" id="visionPracticeBtn">Квиз по кадрам</button><button class="btn ghost" id="visionRandomBtn">Давай в разнобой</button></div></div>
+        </div>`;
+      document.querySelectorAll("[data-frame]").forEach(inp=>{
+        inp.oninput=()=>{
+          const i=inp.dataset.frame;
+          state.visionFrames[i]=state.visionFrames[i]||{};
+          state.visionFrames[i][inp.dataset.k]=inp.value;
+          $("framePreview"+i).textContent=frameText(state.visionFrames[i]);
+        }
+      });
+      document.querySelectorAll("[data-fix-frame]").forEach(btn=>btn.onclick=()=>toast("Кадр зафиксирован"));
+      $("visionPracticeBtn").onclick=()=>{const gate=practiceGate();if(!gate.ok){toast(gate.message);return}state.randomOrder=false;state.mode="practice";render()};
+      $("visionRandomBtn").onclick=()=>{const gate=practiceGate();if(!gate.ok){toast(gate.message);return}state.randomOrder=true;state.mode="practice";render()};
+    }
+    function frameText(f){return `Кадр: ${f.color||"цвет не задан"}, ${f.light||"свет не задан"}, ${f.place||"место не задано"}.`}
+    function renderVisionPractice(){
+      const u=state.type==="poem" ? stanzas(state.text) : units();
+      let order=u.map((_,i)=>i); if(state.randomOrder) order.sort(()=>Math.random()-.5);
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>Квиз по видениям</h3><span class="badge">восстановление по кадрам</span></div>
+          ${order.map(i=>`
+            <div class="stage-card" id="pieceCard${i}">
+              <div class="chunk-label">Кадр ${i+1}</div>
+              <div class="frame-preview">${frameText(state.visionFrames[i]||{})}</div>
+              <div class="cloze-text">${makeCloze(u[i],state.level,i)}</div>
+              <div class="button-row"><button class="btn small primary" data-check-piece="${i}">Проверить кадр</button><button class="btn small ghost" data-show-piece="${i}">Показать слова</button><button class="btn small ghost" data-reset-piece="${i}">Сбросить</button></div>
+              <div id="pieceResult${i}"></div>
+            </div>`).join("")}
+        </div>`;
+      document.querySelectorAll("[data-check-piece]").forEach(b=>b.onclick=()=>checkPiece(b.dataset.checkPiece));
+      document.querySelectorAll("[data-show-piece]").forEach(b=>b.onclick=()=>showPieceAnswers(b.dataset.showPiece));
+      document.querySelectorAll("[data-reset-piece]").forEach(b=>b.onclick=()=>resetPiece(b.dataset.resetPiece));
+    }
+
+    // =============================
+    // METHOD: PICTOGRAMS
+    // =============================
+    function renderPictograms(){
+      const source = state.type==="poem" ? lines(state.text).join("\n") : state.text;
+      const ws=[...new Set(words(source).map(w=>hardClean(w)).filter(Boolean))].slice(0,80);
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>Пиктограммы</h3><span class="badge">символы пользователя</span></div>
+          <p class="microcopy">Нажми на слово и назначь ему эмодзи. Если слово повторится, символ появится автоматически. Для прозы можно добавить строку из множества эмодзи.</p>
+          ${state.type==="prose" ? `<input id="proseEmojiLine" placeholder="Строка символов для прозы: например 🏠 ⚖️ 🕯️ 🚪">` : ""}
+          <div class="stage-card pictogram-line">${renderPictoText(source)}</div>
+          <div class="grid">${ws.map(w=>`<button class="detail-token" data-word="${w}">${state.pictos[w]||emojiMap[w]||"＋"} ${esc(w)}</button>`).join("")}</div>
+          <div id="pictoEditor"></div>
+          <div class="next-step"><div><strong>Символы выбраны?</strong><span class="tiny-note">Дальше текст будет восстанавливаться по твоим иконкам.</span></div><button class="btn primary" id="pictoPracticeBtn">Тренироваться по символам</button></div>
+        </div>`;
+      document.querySelectorAll("[data-word]").forEach(btn=>{
+        btn.onclick=()=>{
+          const w=btn.dataset.word;
+          $("pictoEditor").innerHTML=`
+            <div class="stage-card">
+              <label class="mini-label">Символ для слова «${esc(w)}»</label>
+              <input id="pictoInput" placeholder="Введи свой эмодзи или знак, либо выбери из предложенных" value="${esc(state.pictos[w]||"")}">
+              <div class="emoji-palette">${getEmojiOptions(w).map(e=>`<button class="emoji-option" data-emoji="${e}">${e}</button>`).join("")}</div>
+              <button class="btn primary" id="savePictoBtn">Сохранить символ</button>
+            </div>`;
+          document.querySelectorAll("[data-emoji]").forEach(e=>e.onclick=()=>{$("pictoInput").value=e.dataset.emoji});
+          $("savePictoBtn").onclick=()=>{state.pictos[w]=$("pictoInput").value||"✦";renderPictograms()};
+        }
+      });
+      $("pictoPracticeBtn").onclick=()=>{const gate=practiceGate();if(!gate.ok){toast(gate.message);return}state.mode="practice";render()};
+    }
+    function renderPictoText(t){
+      return words(t).map(w=>{const k=hardClean(w);return `<span class="pictogram-word">${state.pictos[k]||emojiMap[k]||esc(w)}</span>`}).join(" ");
+    }
+    function renderPictoPractice(){
+      const pieces=units();
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>Пиктограммы: восстанови текст по символам</h3><span class="badge">символы вместо слов</span></div>
+          <p class="microcopy">Смотри на строку символов и восстанови исходный текст. Если слово уже получило символ, он повторяется везде.</p>
+          ${pieces.map((piece,i)=>`
+            <div class="stage-card">
+              <div class="chunk-label">Блок ${i+1}</div>
+              <div class="pictogram-line">${renderPictoText(piece)}</div>
+              <textarea data-picto-answer="${i}" placeholder="Восстанови этот блок по символам"></textarea>
+              <div class="button-row">
+                <button class="btn small primary" data-check-picto="${i}">Проверить блок ${i+1}</button>
+                <button class="btn small ghost" data-show-picto="${i}">Показать оригинал</button>
+                <button class="btn small ghost" data-reset-picto="${i}">Сбросить</button>
+              </div>
+              <div id="pictoResult${i}"></div>
+            </div>`).join("")}
+        </div>`;
+      document.querySelectorAll("[data-check-picto]").forEach(b=>b.onclick=()=>{
+        const i=b.dataset.checkPicto;
+        const val=document.querySelector(`[data-picto-answer="${i}"]`).value;
+        const score=similarity(pieces[i],val);
+        const missed=words(pieces[i]).map(softClean).filter(w=>w&&!words(val).map(softClean).includes(w)).slice(0,5);
+        $("pictoResult"+i).innerHTML=`<div class="piece-result">Верно на ${score}%. ${missed.length ? "Не хватает: "+missed.join(", ") : "Смысл и слова собраны уверенно"}.</div>`;
+        state.sessions++; recordScore(`picto-${i}`,score);
+      });
+      document.querySelectorAll("[data-show-picto]").forEach(b=>b.onclick=()=>{
+        const i=b.dataset.showPicto;
+        document.querySelector(`[data-picto-answer="${i}"]`).value=pieces[i];
+      });
+      document.querySelectorAll("[data-reset-picto]").forEach(b=>b.onclick=()=>{
+        document.querySelector(`[data-picto-answer="${b.dataset.resetPicto}"]`).value="";
+        $("pictoResult"+b.dataset.resetPicto).innerHTML="";
+      });
+    }
+
+    // =============================
+    // METHOD: LANIER
+    // =============================
+    function renderLanier(){
+      const u=units();
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>Система Ланье</h3><span class="badge">дом памяти</span></div>
+          <p class="microcopy">Каждый блок получает список первых букв. В тренировке слова вписываются рядом с буквами, а каждый дом проверяется отдельно.</p>
+          <div class="memory-grid">
+            ${u.map((piece,i)=>`
+              <div class="memory-house">
+                <div class="chunk-label">Дом памяти ${i+1}</div>
+                <p>«${displayText(piece)}»</p>
+                <p class="tiny-note">Буквы: ${words(piece).map(w=>hardClean(w).charAt(0).toUpperCase()).filter(Boolean).join(" · ")}</p>
+              </div>`).join("")}
+          </div>
+          <div class="next-step"><div><strong>Карта готова</strong><span class="tiny-note">Теперь проверь каждый дом памяти отдельно.</span></div><button class="btn primary" id="lanierPracticeBtn">Вписать слова по буквам</button></div>
+        </div>`;
+      $("lanierPracticeBtn").onclick=()=>{state.mode="practice";render()};
+    }
+
+    function renderLanierPractice(){
+      const u=units();
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>Впиши слова по буквам</h3><span class="badge">проверка по домам</span></div>
+          ${u.map((piece,pi)=>`
+            <div class="stage-card">
+              <div class="chunk-label">Дом ${pi+1}</div>
+              ${words(piece).map(w=>`
+                <div class="letter-row">
+                  <div class="letter-cell">${hardClean(w).charAt(0).toUpperCase()}</div>
+                  <input data-lanier="${pi}" data-answer="${esc(softClean(w))}" data-raw="${esc(w)}" placeholder="слово">
+                  <span class="tiny-note"></span>
+                </div>`).join("")}
+              <div class="button-row"><button class="btn small primary" data-check-lanier="${pi}">Проверить дом ${pi+1}</button><button class="btn small ghost" data-reset-lanier="${pi}">Сбросить дом</button></div>
+              <div id="lanierResult${pi}"></div>
+            </div>`).join("")}
+        </div>`;
+      document.querySelectorAll("[data-check-lanier]").forEach(b=>b.onclick=()=>checkLanier(b.dataset.checkLanier));
+      document.querySelectorAll("[data-reset-lanier]").forEach(b=>b.onclick=()=>{
+        const pi=b.dataset.resetLanier;
+        document.querySelectorAll(`input[data-lanier="${pi}"]`).forEach(i=>{
+          i.value="";
+          i.classList.remove("ok","bad","soft");
+          if(i.nextElementSibling) i.nextElementSibling.textContent="";
+        });
+        const res=$("lanierResult"+pi);
+        if(res) res.innerHTML="";
+      });
+    }
+    function checkLanier(pi){
+      const inputs=[...document.querySelectorAll(`input[data-lanier="${pi}"]`)];
+      let ok=0, soft=0, empty=0;
+      inputs.forEach(inp=>{
+        const val=softClean(inp.value), ans=inp.dataset.answer;
+        inp.classList.remove("ok","bad","soft");
+        const note=inp.nextElementSibling;
+        note.textContent="";
+        if(!val){inp.classList.add("bad");empty++;note.textContent=`нужно: ${inp.dataset.raw}`;}
+        else if(val===ans){inp.classList.add("ok");ok++;}
+        else if(isSoftForm(val,ans)){inp.classList.add("soft");soft++;note.textContent=`форма: ${inp.dataset.raw}`;}
+        else{inp.classList.add("bad");note.textContent=`нужно: ${inp.dataset.raw}`;}
+      });
+      const score=inputs.length?Math.round((ok+soft*.5)/inputs.length*100):100;
+      $("lanierResult"+pi).innerHTML=`<div class="piece-result">Дом ${Number(pi)+1}: ${score}%. Верно: ${ok}. Мягких ошибок: ${soft}. Пустых полей: ${empty}.</div>`;
+      state.sessions++; recordScore(`lanier-${pi}`,score);
+    }
+
+    // =============================
+    // METHOD: RECALL
+    // =============================
+    function renderRecall(){
+      if(state.type==="poem") return renderRecallPoem();
+      return renderRecallProse();
+    }
+    function renderRecallProse(){
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>Вспомнить без подглядывания</h3><span class="badge">проза</span></div>
+          <p class="microcopy">Карточку можно переворачивать туда и обратно. После проверки появится точность и список слабых мест.</p>
+          ${units().map((piece,i)=>`
+            <div class="flip-card" id="flip${i}">
+              <div class="flip-inner">
+                <div class="flip-face"><div class="chunk-label">Карточка ${i+1}</div><p>${displayText(piece)}</p><button class="btn small primary" data-flip="${i}">Перевернуть</button></div>
+                <div class="flip-face flip-back"><textarea data-recall="${i}" placeholder="Восстанови этот кусок"></textarea><div class="button-row"><button class="btn small primary" data-check-recall="${i}">Проверить</button><button class="btn small ghost" data-flip="${i}">Подглядеть</button></div><div id="recallResult${i}"></div></div>
+              </div>
+            </div>`).join("")}
+        </div>`;
+      bindRecall(units());
+    }
+    function renderRecallPoem(){
+      const l=lines(state.text);
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>Вспомнить без подглядывания</h3><span class="badge">стихотворение</span></div>
+          <p class="microcopy">Сначала учим последние слова строк. Нажми на закрытый блок, если нужно открыть строку.</p>
+          ${l.map((line,i)=>{const ws=words(line);const last=ws.at(-1)||"";return`
+            <div class="stage-card" id="poemCard${i}">
+              <div class="chunk-label">Строка ${i+1}</div>
+              <p><button class="btn small ghost" data-reveal-line="${i}" data-full="${esc(line)}">${"▢ ".repeat(Math.max(0,ws.length-1))}${esc(last)}</button></p>
+              <input data-poem-line="${i}" data-answer="${esc(softClean(line))}" data-raw="${esc(line)}" placeholder="Введи строку полностью">
+              <button class="btn small primary" data-check-poem="${i}">Проверить строку</button>
+              <div id="poemResult${i}"></div>
+            </div>`}).join("")}
+        </div>`;
+      document.querySelectorAll("[data-reveal-line]").forEach(b=>b.onclick=()=>{b.textContent=b.dataset.full});
+      document.querySelectorAll("[data-check-poem]").forEach(b=>{b.onclick=()=>checkPoemLine(b.dataset.checkPoem)});
+    }
+    function bindRecall(pieces){
+      document.querySelectorAll("[data-flip]").forEach(b=>b.onclick=()=>$("flip"+b.dataset.flip).classList.toggle("flipped"));
+      document.querySelectorAll("[data-check-recall]").forEach(b=>b.onclick=()=>{
+        const i=b.dataset.checkRecall;
+        const ans=document.querySelector(`[data-recall="${i}"]`).value;
+        const score=similarity(pieces[i],ans);
+        const missed=words(pieces[i]).map(softClean).filter(w=>w&&!words(ans).map(softClean).includes(w)).slice(0,5);
+        $("recallResult"+i).innerHTML=`<div class="piece-result">Верно на ${score}%. ${missed.length ? "Не хватает: "+missed.join(", ") : "Ключевые слова на месте"}.</div>`;
+        state.sessions++; recordScore(`recall-${i}`,score);
+      });
+    }
+    function checkPoemLine(i){
+      const inp=document.querySelector(`[data-poem-line="${i}"]`);
+      const card=$("poemCard"+i);
+      const val=softClean(inp.value), ans=inp.dataset.answer;
+      inp.classList.remove("ok","bad","soft");
+      if(card) card.classList.remove("line-ok","line-bad","line-soft");
+      let msg="";
+      if(!val){
+        inp.classList.add("bad");
+        if(card) card.classList.add("line-bad");
+        msg="Сначала введи строку, потом проверим.";
+      } else if(val===ans){
+        inp.classList.add("ok");
+        if(card) card.classList.add("line-ok");
+        msg="Строка верная.";
+      } else if(isSoftForm(val,ans)){
+        inp.classList.add("soft");
+        if(card) card.classList.add("line-soft");
+        msg=`Почти. Проверь форму слова. Оригинал: «${inp.dataset.raw}».`;
+      } else{
+        inp.classList.add("bad");
+        if(card) card.classList.add("line-bad");
+        msg=`Пока не совпало. Оригинал: «${inp.dataset.raw}».`;
+      }
+      $("poemResult"+i).innerHTML=`<div class="piece-result">${msg}</div>`;
+      state.sessions++; recordScore(`poem-line-${i}`,val===ans?100:(isSoftForm(val,ans)?50:0));
+    }
+
+    // =============================
+    // METHOD: SPACED REPETITION
+    // =============================
+    function renderSpacing(){
+      els.workspaceBody.innerHTML=`
+        <div class="method-card">
+          <div class="method-title"><h3>Интервальные повторения</h3><span class="badge">таймер</span></div>
+          <p class="microcopy">Текст перед глазами. Выбери интервал, запусти таймер, после сигнала повтори блок.</p>
+          <div class="stage-card"><p>${displayText(state.text)}</p></div>
+          <div class="schedule">${[2,3,5,7].map(m=>`<button class="schedule-item ${state.timeLeft===m*60?"active":""}" data-min="${m}"><strong>${m}</strong><span>минуты</span></button>`).join("")}</div>
+          <div class="timer-face" id="timerFace">${fmt(state.timeLeft)}</div>
+          <div class="button-row"><button class="btn primary" id="timerStart">Запустить</button><button class="btn ghost" id="timerStop">Остановить</button><button class="btn ghost" id="repeatNow">Повторить через пропуски</button></div>
+        </div>`;
+      document.querySelectorAll("[data-min]").forEach(b=>b.onclick=()=>{state.timeLeft=Number(b.dataset.min)*60;renderSpacing()});
+      $("timerStart").onclick=startTimer;$("timerStop").onclick=()=>clearInterval(state.timer);$("repeatNow").onclick=()=>{state.mode="practice";render()};
+    }
+    function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+    function beep(){const a=new AudioContext();const o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();a.close()},300)}
+    function startTimer(){clearInterval(state.timer);state.timer=setInterval(()=>{state.timeLeft--;const f=$("timerFace");if(f)f.textContent=fmt(Math.max(0,state.timeLeft));if(state.timeLeft<=0){clearInterval(state.timer);beep();toast("Пора повторить текст");state.sessions++;meta(15)}},1000)}
+
+    function renderFade(){state.mode="practice";renderClozePractice("Исчезающий текст",units(),false)}
+
+    // =============================
+    // CHECKING, SCORING AND HELPERS
+    // =============================
+    function similarity(original, answer){
+      const a=words(original).map(softClean).filter(Boolean), b=words(answer).map(softClean).filter(Boolean);
+      if(!a.length||!b.length) return 0;
+      let m=0; a.forEach((w,i)=>{if(w===b[i])m++;else if(b.includes(w))m+=.45;else if(b.some(x=>isSoftForm(x,w)))m+=.25});
+      return Math.round(Math.min(100,m/a.length*100));
+    }
+
+
+    function practiceGate(){
+      if(state.method==="chunks"){
+        const pieces=units();
+        const missing=pieces.some((_,i)=>!state.chunkIntents[i]||!isVerb(state.chunkIntents[i]));
+        if(missing) return {ok:false,message:"Сначала заполни глаголы действия для всех кусков"};
+      }
+      if(state.method==="visions"){
+        const frames=state.type==="poem" ? stanzas(state.text) : units();
+        const missing=frames.some((_,i)=>!state.visionFrames[i]||!state.visionFrames[i].color||!state.visionFrames[i].light||!state.visionFrames[i].place);
+        if(missing) return {ok:false,message:"Сначала зафиксируй кадры: цвет, свет и место"};
+      }
+      if(state.method==="pictograms"){
+        if(!Object.keys(state.pictos).length) return {ok:false,message:"Сначала назначь хотя бы один символ слову"};
+      }
+      return {ok:true,message:""};
+    }
+
+    els.startBtn.onclick=goTrainer;
+    els.backHomeBtn.onclick=goStart;
+    els.saveBtn.onclick=saveCurrent;
+    els.editBtn.onclick=goStart;
+    els.practiceBtn.onclick=()=>{
+      const gate=practiceGate();
+      if(!gate.ok){toast(gate.message);return}
+      state.mode="practice";render();
+    };
+    els.finalBtn.onclick=()=>{state.method="recall";state.mode="setup";renderMethods();render()};
+    els.randomBtn.onclick=()=>{
+      const s=samples[Math.floor(Math.random()*samples.length)];
+      els.sourceText.value=s.text; setType(s.type); state.method="chunks"; renderStartMethods(); toast("Вставлен текст: "+s.title);
+    };
+    els.resetStartBtn.onclick=()=>{els.sourceText.value="";state.text="";state.sessions=0;state.progress=0;state.scores={};toast("Сброшено")};
+
+    renderStartMethods();
+    renderSavedStart();
+  </script>
+</body>
+</html>
